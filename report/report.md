@@ -1,35 +1,27 @@
-# Two released tasks, one autonomous classifier
-
-**AIAA 3102 · L01 · General Algorithm SuperAgent · Frozen release 1.0.0**
+# Results overview
 
 Group members: ______________________________
-
-The same search controller learned two prediction pipelines using the school DeepSeek Flash service. It received aggregate training statistics and validation feedback, proposed bounded feature and estimator recipes, and compared fitted candidates. The selected recipe was refitted before one designated-test evaluation per task.
 
 | Task | Trials | Validation | Train CV | Test correct | Test accuracy |
 | --- | --- | --- | --- | --- | --- |
 | Headline preference | 8 | 70.11% | 69.90% | 2268/3232 | 70.17% |
 | Coupon acceptance | 8 | 75.91% | 74.67% | 1973/2537 | 77.77% |
 
-The validation score belongs to the selected train-only candidate. CV is its mean accuracy across three folds of the training set. The test column measures the final serialized pipeline. The freeze record was created before either run and identifies settings, data contracts and source hashes.
+Validation scores are from train-only candidates, and Train CV averages three training folds. Test scores are from the final serialized pipelines. The pre-run freeze record identifies settings, data contracts and source hashes.
 
-![Validation accuracy per trial. Dark green identifies the selected recipe.](figures/validation.png)
-
-\newpage
+![Validation accuracy per trial. Dark green identifies the selected recipe.](figures/validation.png){width=90% fig-pos=H}
 
 # How the agent makes a decision
 
-**Inputs.** Each task contract specifies files, features, target, split roles and accuracy. The headline contract identifies the meaning of the two input texts. The other contract allows modality inference. The search policy receives aggregate data characteristics and anonymous column indices.
+**Inputs.** The contract declares files, features, target, splits and accuracy. It can declare paired-text semantics or let the agent infer the modality. The planner receives aggregate statistics and anonymous column indices.
 
-**Experiment design.** Trial 0 fits a majority classifier. DeepSeek proposes a hypothesis, feature recipe and estimator parameters. The controller validates the types and ranges, assigns an ID from the normalized recipe and launches a bounded training worker. Invalid or repeated proposals trigger logged recovery. Every completed trial contributes training and validation metrics, class and confidence summaries, and comparisons with earlier predictions.
+**Experiment design.** Trial 0 fits the majority baseline. DeepSeek proposes a hypothesis, feature recipe and estimator parameters. The controller validates and hashes each recipe before a bounded worker fits it. Invalid or duplicate proposals trigger logged recovery. The next iteration can use metrics, class and confidence summaries, and comparisons with earlier predictions.
 
-**Available representations.** Categorical tables support training-only frequency encoding, column interactions and models including CatBoost, Extra Trees and random forests. Paired text uses shared word or character TF-IDF difference features, style differences and optional supervised log-count weights. Generic text and fixed-size image arrays are also supported. Images use pixel samples, gradients and histograms. All learned transformations sit inside the model pipeline.
+**Available representations.** Tabular recipes use training-only frequency encoding, interactions and classifiers such as CatBoost, Extra Trees and random forests. Paired text uses shared word or character TF-IDF differences, style features and optional supervised log-count weights. Generic text and fixed-size image arrays are supported. Image features include pixels, gradients and histograms. Learned transformations are in the pipeline.
 
-**Combining models.** For each pair, the agent counts examples only the new model classified correctly and examples only its reference classified correctly. It can cite successful models by ID in an ensemble proposal. The scheduler can compare a feature-diversity partner with an error-complementarity partner using the same anchor and 2:1 weights. Soft voting calibrates SVM members inside training data. Candidate selection still uses measured accuracy.
+**Combining models.** The agent counts corrected and newly introduced validation errors relative to prior models. It can reference successful recipes by ID and compare two 2:1 votes with the same anchor, choosing partners for feature diversity or error complementarity. Soft voting calibrates SVMs within training data. Selection uses measured accuracy.
 
 **Selection fixed in advance.** Each task gets up to eight search trials, four compute threads, 300 seconds per worker and an 1,800-second overall budget. The two highest validation candidates enter three-fold training CV. Successful finalists are ranked by 0.75 × validation accuracy + 0.25 × mean CV accuracy. The controller logs any validation-only or train-only fallback. No model choice or search setting was changed during these runs.
-
-\newpage
 
 # Headline preference
 
@@ -57,9 +49,7 @@ Predict which headline received higher observed CTR. Label 1 means A wins. Train
 
 **Selected solution.** Soft voting with Logistic regression (weight 1), Linear SVM (weight 1). Training + validation refit: True. Logistic regression used vectorizer=both, word n-gram limit 2, minimum document frequency 2, NB weighting False. Linear SVM used vectorizer=both, word n-gram limit 2, minimum document frequency 2, NB weighting False.
 
-**Designated test.** Accuracy 70.17%; balanced accuracy 70.20%. In true class 0, 1129 were predicted correctly and 514 were predicted as 1. In true class 1, 1139 were predicted correctly and 450 were predicted as 0. Test accuracy differs from the train-only validation result by +0.07 percentage points. The evaluation samples and fitting sets both changed, so this difference cannot be assigned to refitting alone.
-
-\newpage
+**Designated test.** Accuracy 70.17%; balanced accuracy 70.20%. Test accuracy differs from the train-only validation result by +0.07 percentage points.
 
 # Coupon acceptance
 
@@ -87,13 +77,11 @@ Predict whether a driver accepts a coupon from 21 context and driver fields. Lab
 
 **Selected solution.** Soft voting with CatBoost (weight 2), Random forest (weight 1). Training + validation refit: True. CatBoost used categorical table, frequency features True, 3 column interactions. Random forest used mixed table, frequency features True, 3 column interactions.
 
-**Designated test.** Accuracy 77.77%; balanced accuracy 76.78%. In true class 0, 762 were predicted correctly and 333 were predicted as 1. In true class 1, 1211 were predicted correctly and 231 were predicted as 0. Test accuracy differs from the train-only validation result by +1.86 percentage points. The evaluation samples and fitting sets both changed, so this difference cannot be assigned to refitting alone.
-
-\newpage
+**Designated test.** Accuracy 77.77%; balanced accuracy 76.78%. Test accuracy differs from the train-only validation result by +1.86 percentage points.
 
 # Where the frozen models make errors
 
-![Designated-test confusion matrices. Percentages are within each true class.](figures/test_errors.png)
+![Designated-test confusion matrices. Percentages are within each true class.](figures/test_errors.png){width=72% fig-pos=H}
 
 | Task | True label | Support | Recall | Precision |
 | --- | --- | --- | --- | --- |
@@ -104,9 +92,7 @@ Predict whether a driver accepts a coupon from 21 context and driver fields. Lab
 
 Recall measures how often the model retrieves examples of each true class; precision answers how often predictions of that class are correct. For headlines, classes 0 and 1 mean B and A respectively. For coupons, 0 is a decline and 1 is an acceptance. Balanced accuracy gives the two class recalls equal weight, while reported task accuracy counts each example once.
 
-The confusion matrices are descriptive results of the one final evaluation. Their counts come directly from the sealed test_metrics.json files. Feature selection, thresholds and ensemble weights were all determined before these labels were opened.
-
-\newpage
+The two comparisons with train-only validation use different evaluation samples and fitting sets. The confusion matrices describe the final evaluation. Their counts come directly from the sealed test_metrics.json files. Feature selection, thresholds and ensemble weights were all determined before these labels were opened.
 
 # Model usage and budget
 
@@ -128,16 +114,14 @@ The controller checks each response usage against the run log and its task ledge
 
 **Sources.** [University model mapping](https://docs.hpc.hkust-gz.edu.cn/docs/aigc/api-model-list/), [vendor release](https://api-docs.deepseek.com/news/news261017/), [pricing](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/). The cutoff pricing basis and its historical inference are documented in docs/PROVIDER_EVIDENCE.md.
 
-\newpage
-
 # Reproduction and limitations
 
-**Trace a decision.** Open the task's research_report.html, locate its selected trial, then inspect its generated candidate.py, spec.json and validation predictions. The checkpoint lists each finalist's OOF scores and selection score. The source snapshot, runtime versions, input hashes and event log bind this evidence to a particular run. The final manifest covers test metrics, both prediction formats and the original development manifest.
+**Trace a decision.** Open research_report.html to find the selected trial, then inspect its recipe, factory and validation predictions. The checkpoint stores finalist fold scores. The source snapshot, environment, input hashes and event log identify the run. The final manifest covers test metrics, both prediction formats and the development manifest.
 
-**Reproduce inference.** Install requirements.lock.txt with Python 3.11, obtain the course datasets, and use the exact prediction commands in README.md. Each final model stores its preprocessing. The audit command recomputes file hashes and token charges. SHA-256 establishes file consistency, not independent authentication of a service-side account.
+**Reproduce inference.** Install requirements.lock.txt with Python 3.11 and obtain the course data. README.md provides prediction and audit commands. Models include preprocessing. The auditor verifies file hashes and recomputes token charges from the stored records.
 
-**Limitations.** Adaptive search reuses validation examples and can favor a lucky candidate. Training-fold confirmation shares the training corpus and the candidate shortlist was chosen on validation. It provides a stability check, not an independent performance estimate. Grouping identical rows and swapped text pairs protects those relationships inside outer training folds. Related headlines or repeated drivers without explicit group identifiers may still cross folds. The supplied development and test partitions are preserved.
+**Limitations.** Adaptive search reuses validation data. Training-fold confirmation gives a stability check on candidates already shortlisted using validation. It shares the training corpus. Outer folds group identical rows and swapped text pairs. Related headlines or drivers without explicit group IDs may still cross folds. The course partitions remain intact.
 
-**Generality.** The agent accepts declared CSV/NPY accuracy-classification tasks and constructs pipelines from a bounded grammar. A different scoring rule or an unsupported file layout requires an adapter. Small handcrafted image features may miss complex spatial patterns. The actual unseen course task is an external future assessment; its predictions must be generated with this frozen code after release.
+**Generality.** The agent uses a bounded recipe space for CSV/NPY tasks scored by accuracy. Other metrics and layouts require an adapter. Handcrafted image features may miss complex patterns. The course will release its unseen task for evaluation with the frozen runtime.
 
-**AI assistance.** Codex assisted design, implementation, debugging, experiments and documentation. School DeepSeek provided runtime proposals. The release includes the separate AI usage statement, model-call logs, setup instructions and presentation deck. Group members are responsible for review and explanation.
+**AI assistance.** Codex assisted development, experiments and documentation. The school DeepSeek endpoint proposed runtime trials. Group members are responsible for review and explanation. See the accompanying AI usage statement and logs.
