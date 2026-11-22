@@ -1,0 +1,74 @@
+{
+  "engine": "research_v2",
+  "status": "final_evaluated",
+  "planner": "llm",
+  "selected_candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "logistic",
+        "params": {
+          "C": 1.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "c206297dbb29"
+      },
+      {
+        "family": "svm",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "2f48f63574d3"
+      }
+    ],
+    "weights": [
+      1.0,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "d0999b94ea20"
+  },
+  "validation_accuracy": 0.701063829787234,
+  "confirmation_cv_mean": 0.6989519335019877,
+  "selection_score": 0.7005358557159225,
+  "selection_rule": "0.75 validation + 0.25 training CV among confirmed finalists; validation fallback if none confirmed",
+  "validation_model": "trial_05/model.joblib",
+  "final_model": "solution/model.joblib",
+  "refit_train_plus_val": true,
+  "model_sha256": "9c5c6dd927484a2ec3544dc896b7ef44b878a56fb9c542d4b4f1fbe00e564afd",
+  "task_snapshot_sha256": "fce593fb8fb3677c21b1278156a1fa9d7fad288e90c76543e7d20362c659dd3b",
+  "test_evaluated": true,
+  "llm_cost_rmb_cumulative": "4.959144",
+  "llm_confirmed_cost_rmb": "0.723880",
+  "llm_unconfirmed_reserve_rmb": "4.235264",
+  "llm_accounting_complete": false,
+  "planner_halted": false,
+  "current_run_receipts_complete": true,
+  "eligible_for_final_evaluation": true,
+  "experiments": 8,
+  "elapsed_seconds": 464.65232099592686,
+  "test_accuracy": 0.7017326732673267
+}

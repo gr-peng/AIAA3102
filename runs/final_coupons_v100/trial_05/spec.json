@@ -1,0 +1,29 @@
+{
+  "family": "catboost",
+  "params": {
+    "iterations": 1000,
+    "depth": 5,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 10.0,
+    "class_weight": "none"
+  },
+  "features": {
+    "numeric_mode": "categorical",
+    "frequency": true,
+    "interactions": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        2,
+        12
+      ]
+    ]
+  },
+  "id": "cf5611bf643f"
+}

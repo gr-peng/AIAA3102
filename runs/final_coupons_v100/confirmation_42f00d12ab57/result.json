@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "cv_mean": 0.7384532604249815,
+  "cv_std": 0.01949570923270374,
+  "fold_scores": [
+    0.7258958256372368,
+    0.7234750462107209,
+    0.765988909426987
+  ],
+  "method": "stratified_group_kfold_exact_feature_rows",
+  "training_rows_only": true,
+  "candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "catboost",
+        "params": {
+          "iterations": 1000,
+          "depth": 5,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "categorical",
+          "frequency": true,
+          "interactions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        },
+        "id": "cf5611bf643f"
+      },
+      {
+        "family": "catboost",
+        "params": {
+          "iterations": 800,
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 5.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": false,
+          "interactions": []
+        },
+        "id": "e99142c3d2dd"
+      }
+    ],
+    "weights": [
+      2.0,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "42f00d12ab57"
+  },
+  "seconds": 48.54903038032353
+}

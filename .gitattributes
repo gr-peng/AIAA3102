@@ -1,0 +1,10 @@
+# Preserve the exact bytes recorded in the freeze and run manifests.
+superagent/** -text
+configs/** -text
+runs/** -text
+/.budget/** -text
+/release/freeze.json -text
+/configure_key.py -text
+/run_school.sh -text
+/requirements.txt -text
+/requirements.lock.txt -text

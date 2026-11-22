@@ -1,0 +1,62 @@
+{
+  "status": "ok",
+  "cv_mean": 0.6970244548849536,
+  "cv_std": 0.005632415240361867,
+  "fold_scores": [
+    0.6891940730032526,
+    0.6996747379833755,
+    0.7022045536682328
+  ],
+  "method": "stratified_kfold",
+  "training_rows_only": true,
+  "candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "svm",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "2f48f63574d3"
+      },
+      {
+        "family": "logistic",
+        "params": {
+          "C": 1.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "c206297dbb29"
+      }
+    ],
+    "weights": [
+      2.0,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "eb26e5ca92d8"
+  },
+  "seconds": 41.46653813123703
+}

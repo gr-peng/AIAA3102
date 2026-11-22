@@ -1,0 +1,14 @@
+{
+  "command": "research",
+  "task": "/home/bld/data/data4/admin/grp/python/FinalProject/configs/headlines.json",
+  "output": "runs/final_headlines_v100",
+  "planner": "llm",
+  "provider": "/home/bld/data/data4/admin/grp/python/FinalProject/configs/provider.research.json",
+  "max_trials": 8,
+  "trial_seconds": 300,
+  "time_budget": 1800,
+  "threads": 4,
+  "seed": 3102,
+  "confirm_top": 2,
+  "cv_folds": 3
+}

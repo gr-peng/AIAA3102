@@ -1,0 +1,49 @@
+{
+  "modality": "text_pair",
+  "shape": [
+    8301,
+    2
+  ],
+  "class_counts": {
+    "0": 4126,
+    "1": 4175
+  },
+  "majority_accuracy": 0.5029514516323335,
+  "missing_fraction": 0.0,
+  "objective": "maximize validation accuracy",
+  "pair_semantics": "1 means first text preferred",
+  "validation_rows": 940,
+  "training_duplicate_fraction": 0.0,
+  "validation_overlap_fraction": 0.0,
+  "validation_class_counts": {
+    "0": 459,
+    "1": 481
+  },
+  "unordered_pair_duplicate_fraction": 0.0,
+  "unordered_pair_validation_overlap": 0.0,
+  "text_columns": [
+    {
+      "index": 0,
+      "length_quantiles": [
+        10.0,
+        71.0,
+        84.0,
+        94.0,
+        128.0
+      ],
+      "unique_fraction": 0.917479821708228
+    },
+    {
+      "index": 1,
+      "length_quantiles": [
+        6.0,
+        71.0,
+        84.0,
+        94.0,
+        195.0
+      ],
+      "unique_fraction": 0.9230213227322009
+    }
+  ],
+  "warnings": []
+}

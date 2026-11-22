@@ -1,0 +1,150 @@
+{
+  "status": "ok",
+  "train_accuracy": 0.7905071678111071,
+  "validation_accuracy": 0.676595744680851,
+  "diagnostics": {
+    "accuracy": 0.676595744680851,
+    "accuracy_interval_95": [
+      0.6460252093348996,
+      0.7057287290378104
+    ],
+    "confusion_matrix": [
+      [
+        306,
+        153
+      ],
+      [
+        151,
+        330
+      ]
+    ],
+    "class_report": {
+      "0": {
+        "precision": 0.6695842450765864,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.6681222707423581,
+        "support": 459.0
+      },
+      "1": {
+        "precision": 0.6832298136645962,
+        "recall": 0.6860706860706861,
+        "f1-score": 0.6846473029045643,
+        "support": 481.0
+      },
+      "accuracy": 0.676595744680851,
+      "macro avg": {
+        "precision": 0.6764070293705913,
+        "recall": 0.6763686763686764,
+        "f1-score": 0.6763847868234611,
+        "support": 940.0
+      },
+      "weighted avg": {
+        "precision": 0.6765667115561957,
+        "recall": 0.676595744680851,
+        "f1-score": 0.6765781648594019,
+        "support": 940.0
+      }
+    },
+    "error_count": 304,
+    "slices": [
+      {
+        "feature": "total_text_length",
+        "group": "6b86b273",
+        "rows": 247,
+        "accuracy": 0.6477732793522267
+      },
+      {
+        "feature": "total_text_length",
+        "group": "d4735e3a",
+        "rows": 229,
+        "accuracy": 0.6506550218340611
+      },
+      {
+        "feature": "length_difference",
+        "group": "6b86b273",
+        "rows": 244,
+        "accuracy": 0.6516393442622951
+      },
+      {
+        "feature": "length_difference",
+        "group": "5feceb66",
+        "rows": 242,
+        "accuracy": 0.6611570247933884
+      },
+      {
+        "feature": "total_text_length",
+        "group": "4e074085",
+        "rows": 225,
+        "accuracy": 0.6755555555555556
+      },
+      {
+        "feature": "length_difference",
+        "group": "d4735e3a",
+        "rows": 225,
+        "accuracy": 0.6888888888888889
+      },
+      {
+        "feature": "length_difference",
+        "group": "4e074085",
+        "rows": 229,
+        "accuracy": 0.7074235807860262
+      },
+      {
+        "feature": "total_text_length",
+        "group": "5feceb66",
+        "rows": 239,
+        "accuracy": 0.7322175732217573
+      }
+    ],
+    "train_validation_gap": 0.11391142313025604,
+    "confidence_bins": [
+      {
+        "range": [
+          0,
+          0.6
+        ],
+        "rows": 537,
+        "accuracy": 0.5977653631284916,
+        "mean_confidence": 0.5465341296075038
+      },
+      {
+        "range": [
+          0.6,
+          0.8
+        ],
+        "rows": 397,
+        "accuracy": 0.7783375314861462,
+        "mean_confidence": 0.6621307558361903
+      },
+      {
+        "range": [
+          0.8,
+          1
+        ],
+        "rows": 6,
+        "accuracy": 1.0,
+        "mean_confidence": 0.8148771166871068
+      }
+    ]
+  },
+  "candidate": {
+    "family": "logistic",
+    "params": {
+      "C": 0.1,
+      "class_weight": "none"
+    },
+    "features": {
+      "min_df": 2,
+      "max_features": 60000,
+      "word_ngram": 2,
+      "char_min": 3,
+      "char_max": 5,
+      "style_weight": 0.1,
+      "char_weight": 1.0,
+      "vectorizer": "both",
+      "nb_weight": false
+    },
+    "id": "fd0a5e981c83"
+  },
+  "seconds": 8.643343271687627
+}

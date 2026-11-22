@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "frozen_at": "2026-11-20T14:03:37.254930+00:00",
+  "runtime": {
+    "superagent/__init__.py": "41e2ce27d1dff707544fd8d7f8c513221139fd436cde1e880ffefdf94bfaf266",
+    "superagent/__main__.py": "982976b5921afbc741885fea6bf3377366cd60bec745f35f456b973dc67f08cd",
+    "superagent/accounting.py": "1d9b413c75803d6c85691a36880fe44e062f5dfa09d4f63a382d50462e491597",
+    "superagent/advanced_models.py": "dbb871004d8eb27cee0ffc1daa6110072e511960a3e42347598c4fde3e9e1cb5",
+    "superagent/audit.py": "0648dd4c384b60db5610866d98b613d61872bd5ab94ea88a2175624b724b79de",
+    "superagent/data.py": "11b9a435a5b62fae8ec890a8fa025928a84a6ff4e59a5208471718a4a33fc58c",
+    "superagent/diagnostics.py": "fe0d422dc1cd554ccee9a33f0a4cfa4d986a18db785fc2e17c5929b27e88a139",
+    "superagent/models.py": "49ad6a7b935ea75349bae9556551ca67272a054f6c9b5dcb49c55abca309c14e",
+    "superagent/planner.py": "db49ab7124aa69c93a88ec172ff0b7986c5007e592f1f6d5f8743dbc7c990aae",
+    "superagent/reporting.py": "b6b4c9f8bf34d26218c3b9b5600279930dfb5ad01f073652772947593feda440",
+    "superagent/research.py": "bc7bafaa9ecea67fed0bffb012f325d0bae8f88f40ebdd03d51c9493698c051e",
+    "superagent/research_worker.py": "332d302a2db215890de08026217ede23039240418b4bc871d2c9d80581beff93",
+    "superagent/runner.py": "099c8683c97501d26f93e6520ec832bd95b8c96d01b8663b08bbc629a6d34c18",
+    "superagent/specs.py": "97c213721e0ee0b81f103f7714d8053b6ec04eddaf5cb2cd6b2842330f9f974a",
+    "superagent/verification.py": "b23cc56abe17b1e56f3ac3aa66f4d2a755b403a7ec75df7121661914caea4a39",
+    "requirements.txt": "40f9c2cea9770585e457d86aead7487c550f60990d99138a90348a1526356adb"
+  },
+  "execution_files": {
+    "requirements.lock.txt": "6bf75ab52b114d11e46ab6a23259a308a2111db9a8796fe33575bdc7bce4f0ab",
+    "run_school.sh": "e6d7a9cbeabc6d5a07c2314176c0fc594ce1ab8f02c0f32282f7380c146ea3cc",
+    "configure_key.py": "4f2dd7bbb5c5604046a026fdd2501196df52a07168aa0e7b6da03d64fa2e99e3",
+    "configs/provider.research.json": "03e1626d0285fa5d47e61aac3940100a2876b2985aa0d0406f4d69577bd1c0f5",
+    "configs/headlines.json": "6ccf734764bd7e85f38b74024bd90dbcde85478cb0c78ef0c103ae46c748b422",
+    "configs/coupons.json": "6103375b53354b6fa069e7f7d5d53f089c37cc7280beca72da157d185e402d57"
+  },
+  "tasks": {
+    "headlines": "runs/final_headlines_v100",
+    "coupons": "runs/final_coupons_v100"
+  },
+  "settings": {
+    "planner": "llm",
+    "threads": 4,
+    "seed": 3102,
+    "max_trials": 8,
+    "confirm_top": 2,
+    "cv_folds": 3,
+    "trial_seconds": 300,
+    "time_budget": 1800
+  },
+  "selection": "Top two by validation; select by 0.75 validation + 0.25 training CV, highest validation fallback if no confirmation succeeds.",
+  "test_policy": "Evaluate each listed model once after BOTH autonomous runs complete, receipt checks and audit; no revision or reranking based on test scores."
+}

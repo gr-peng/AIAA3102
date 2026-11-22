@@ -1,0 +1,12 @@
+{
+  "family": "dummy",
+  "params": {
+    "class_weight": "none"
+  },
+  "features": {
+    "numeric_mode": "mixed",
+    "frequency": false,
+    "interactions": []
+  },
+  "id": "ec5ac11e2d80"
+}

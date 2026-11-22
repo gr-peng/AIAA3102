@@ -1,0 +1,13 @@
+{
+  "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]",
+  "platform": "Linux-5.15.0-130-generic-x86_64-with-glibc2.31",
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.17.0",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "requests": "2.33.1",
+    "catboost": "1.2.10"
+  }
+}

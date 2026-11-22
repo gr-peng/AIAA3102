@@ -1,0 +1,93 @@
+{
+  "engine": "research_v2",
+  "status": "final_evaluated",
+  "planner": "llm",
+  "selected_candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "catboost",
+        "params": {
+          "iterations": 1000,
+          "depth": 5,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "categorical",
+          "frequency": true,
+          "interactions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        },
+        "id": "cf5611bf643f"
+      },
+      {
+        "family": "random_forest",
+        "params": {
+          "n_estimators": 600,
+          "min_samples_leaf": 3,
+          "max_features": 0.6,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": true,
+          "interactions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        },
+        "id": "8e2b25f11fcb"
+      }
+    ],
+    "weights": [
+      2.0,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "47a9c71ab710"
+  },
+  "validation_accuracy": 0.7591133004926108,
+  "confirmation_cv_mean": 0.7467065714251246,
+  "selection_score": 0.7560116182257393,
+  "selection_rule": "0.75 validation + 0.25 training CV among confirmed finalists; validation fallback if none confirmed",
+  "validation_model": "trial_07/model.joblib",
+  "final_model": "solution/model.joblib",
+  "refit_train_plus_val": true,
+  "model_sha256": "7c3dd3a7b252a947f80f988f1066d5ac3580a26a2b7dc3d3c711053854fdf5c0",
+  "task_snapshot_sha256": "b29dd8d020b2c9f4456ee0622f52426ac39da660eb61d695d7232eba9c726cc9",
+  "test_evaluated": true,
+  "llm_cost_rmb_cumulative": "2.972398",
+  "llm_confirmed_cost_rmb": "0.867054",
+  "llm_unconfirmed_reserve_rmb": "2.105344",
+  "llm_accounting_complete": false,
+  "planner_halted": false,
+  "current_run_receipts_complete": true,
+  "eligible_for_final_evaluation": true,
+  "experiments": 8,
+  "elapsed_seconds": 573.9744444675744,
+  "test_accuracy": 0.7776901852581789
+}

@@ -1,0 +1,180 @@
+{
+  "status": "ok",
+  "train_accuracy": 0.8710998674858451,
+  "validation_accuracy": 0.6925531914893617,
+  "diagnostics": {
+    "accuracy": 0.6925531914893617,
+    "accuracy_interval_95": [
+      0.6623203733783471,
+      0.7212185594256317
+    ],
+    "confusion_matrix": [
+      [
+        313,
+        146
+      ],
+      [
+        143,
+        338
+      ]
+    ],
+    "class_report": {
+      "0": {
+        "precision": 0.6864035087719298,
+        "recall": 0.681917211328976,
+        "f1-score": 0.6841530054644809,
+        "support": 459.0
+      },
+      "1": {
+        "precision": 0.6983471074380165,
+        "recall": 0.7027027027027027,
+        "f1-score": 0.7005181347150259,
+        "support": 481.0
+      },
+      "accuracy": 0.6925531914893617,
+      "macro avg": {
+        "precision": 0.6923753081049732,
+        "recall": 0.6923099570158393,
+        "f1-score": 0.6923355700897533,
+        "support": 940.0
+      },
+      "weighted avg": {
+        "precision": 0.6925150736212785,
+        "recall": 0.6925531914893617,
+        "f1-score": 0.6925270769214088,
+        "support": 940.0
+      }
+    },
+    "error_count": 289,
+    "slices": [
+      {
+        "feature": "length_difference",
+        "group": "6b86b273",
+        "rows": 244,
+        "accuracy": 0.6434426229508197
+      },
+      {
+        "feature": "total_text_length",
+        "group": "d4735e3a",
+        "rows": 229,
+        "accuracy": 0.6768558951965066
+      },
+      {
+        "feature": "total_text_length",
+        "group": "6b86b273",
+        "rows": 247,
+        "accuracy": 0.6842105263157895
+      },
+      {
+        "feature": "length_difference",
+        "group": "5feceb66",
+        "rows": 242,
+        "accuracy": 0.6859504132231405
+      },
+      {
+        "feature": "total_text_length",
+        "group": "4e074085",
+        "rows": 225,
+        "accuracy": 0.6977777777777778
+      },
+      {
+        "feature": "total_text_length",
+        "group": "5feceb66",
+        "rows": 239,
+        "accuracy": 0.7112970711297071
+      },
+      {
+        "feature": "length_difference",
+        "group": "d4735e3a",
+        "rows": 225,
+        "accuracy": 0.7155555555555555
+      },
+      {
+        "feature": "length_difference",
+        "group": "4e074085",
+        "rows": 229,
+        "accuracy": 0.7292576419213974
+      }
+    ],
+    "train_validation_gap": 0.17854667599648344,
+    "confidence_bins": [
+      {
+        "range": [
+          0,
+          0.6
+        ],
+        "rows": 342,
+        "accuracy": 0.5701754385964912,
+        "mean_confidence": 0.5495580920357013
+      },
+      {
+        "range": [
+          0.6,
+          0.8
+        ],
+        "rows": 500,
+        "accuracy": 0.736,
+        "mean_confidence": 0.6908289892453567
+      },
+      {
+        "range": [
+          0.8,
+          1
+        ],
+        "rows": 98,
+        "accuracy": 0.8979591836734694,
+        "mean_confidence": 0.8367529737426851
+      }
+    ]
+  },
+  "candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "svm",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "2f48f63574d3"
+      },
+      {
+        "family": "logistic",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "fd0a5e981c83"
+      }
+    ],
+    "weights": [
+      1.5,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "3b63af40d41e"
+  },
+  "seconds": 31.6087528988719
+}

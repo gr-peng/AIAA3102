@@ -1,0 +1,27 @@
+{
+  "family": "DeepSeek",
+  "base_url": "https://aigc-api.hkust-gz.edu.cn/api/v2",
+  "model": "DeepSeek-V4.1-Flash",
+  "resolved_model": "DeepSeek-V4.1-Flash-1017",
+  "allowed_response_models": [
+    "DeepSeek-V4.1-Flash",
+    "DeepSeek-V4.1-Flash-1017",
+    "deepseek-v4.1-flash-1017",
+    "deepseek-flash",
+    "DSF"
+  ],
+  "api_key_env": "SUPERAGENT_API_KEY",
+  "release_date": "2026-10-17",
+  "release_source": "https://api-docs.deepseek.com/updates/",
+  "pricing_as_of": "2026-10-21",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "input_rmb_per_million": 2,
+  "output_rmb_per_million": 8,
+  "context_limit_tokens": 1048576,
+  "max_output_tokens": 1024,
+  "thinking_mode": "disabled",
+  "verified": true,
+  "notes": "University public docs confirm Flash-1017. Course accounting uses official uncached peak rates (2/8 RMB), not the discounted university rates (0.50/2). Cutoff-date pricing inferred from Sep 10 revision and Oct 17 unchanged-pricing official changelog. Actual authenticated call not yet tested.",
+  "gateway_model_source": "https://docs.hpc.hkust-gz.edu.cn/docs/aigc/api-model-list/",
+  "gateway_api_source": "https://docs.hpc.hkust-gz.edu.cn/docs/aigc/api-usage/"
+}

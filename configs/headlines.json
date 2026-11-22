@@ -1,0 +1,12 @@
+{
+  "format": "csv",
+  "modality": "text_pair",
+  "metric": "accuracy",
+  "features": ["headline_A", "headline_B"],
+  "target": "label_pairwise",
+  "splits": {
+    "train": {"file": "../data/headlines_ctr_clean/train.csv"},
+    "val": {"file": "../data/headlines_ctr_clean/val.csv"},
+    "test": {"file": "../data/headlines_ctr_clean/test.csv"}
+  }
+}

@@ -1,0 +1,1614 @@
+{
+  "phase": "complete",
+  "history": [
+    {
+      "status": "ok",
+      "train_accuracy": 0.5029514516323335,
+      "validation_accuracy": 0.5117021276595745,
+      "diagnostics": {
+        "accuracy": 0.5117021276595745,
+        "accuracy_interval_95": [
+          0.4797642404886766,
+          0.5435447554275872
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            459
+          ],
+          [
+            0,
+            481
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.5117021276595745,
+            "recall": 1.0,
+            "f1-score": 0.6769880365939479,
+            "support": 481.0
+          },
+          "accuracy": 0.5117021276595745,
+          "macro avg": {
+            "precision": 0.25585106382978723,
+            "recall": 0.5,
+            "f1-score": 0.33849401829697395,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.26183906745133545,
+            "recall": 0.5117021276595745,
+            "f1-score": 0.346416218725201,
+            "support": 940.0
+          }
+        },
+        "error_count": 459,
+        "slices": [
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.47520661157024796
+          },
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.4959016393442623
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.5021834061135371
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.5022222222222222
+          },
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.5101214574898786
+          },
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.5111111111111111
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.5230125523012552
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.5764192139737991
+          }
+        ],
+        "train_validation_gap": -0.008750676027241,
+        "confidence_bins": [
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 940,
+            "accuracy": 0.5117021276595745,
+            "mean_confidence": 1.0
+          }
+        ]
+      },
+      "candidate": {
+        "family": "dummy",
+        "params": {
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "d5f66c485cec"
+      },
+      "seconds": 0.015349337831139565,
+      "worker_wall_seconds": 1.2682904340326786,
+      "trial": "trial_00",
+      "hypothesis": "Measure majority reference accuracy",
+      "reason": "Mandatory reference baseline"
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.935068064088664,
+      "validation_accuracy": 0.6936170212765957,
+      "diagnostics": {
+        "accuracy": 0.6936170212765957,
+        "accuracy_interval_95": [
+          0.6634081610074571,
+          0.7222497714252731
+        ],
+        "confusion_matrix": [
+          [
+            315,
+            144
+          ],
+          [
+            144,
+            337
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.6862745098039216,
+            "recall": 0.6862745098039216,
+            "f1-score": 0.6862745098039216,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.7006237006237006,
+            "recall": 0.7006237006237006,
+            "f1-score": 0.7006237006237006,
+            "support": 481.0
+          },
+          "accuracy": 0.6936170212765957,
+          "macro avg": {
+            "precision": 0.6934491052138111,
+            "recall": 0.6934491052138111,
+            "f1-score": 0.6934491052138111,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.6936170212765957,
+            "recall": 0.6936170212765957,
+            "f1-score": 0.6936170212765957,
+            "support": 940.0
+          }
+        },
+        "error_count": 288,
+        "slices": [
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.68
+          },
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.6842105263157895
+          },
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.6844262295081968
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.6844444444444444
+          },
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.6859504132231405
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.6899563318777293
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.7196652719665272
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.7205240174672489
+          }
+        ],
+        "train_validation_gap": 0.2414510428120683,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 260,
+            "accuracy": 0.5461538461538461,
+            "mean_confidence": 0.5442113190924013
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 446,
+            "accuracy": 0.695067264573991,
+            "mean_confidence": 0.6966465319163003
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 234,
+            "accuracy": 0.8547008547008547,
+            "mean_confidence": 0.868719740318398
+          }
+        ]
+      },
+      "candidate": {
+        "family": "logistic",
+        "params": {
+          "C": 1.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "c206297dbb29"
+      },
+      "seconds": 8.874690126627684,
+      "worker_wall_seconds": 10.190251484513283,
+      "trial": "trial_01",
+      "hypothesis": "A logistic regression on word(1-2)+char(3-5) TF-IDF features captures lexical/preference signal and will substantially beat the 0.512 majority baseline.",
+      "reason": "Only the dummy majority baseline exists (0.512 val acc, train-val gap 0), so a real TF-IDF linear baseline is needed to establish signal before tuning or ensembling."
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.7905071678111071,
+      "validation_accuracy": 0.676595744680851,
+      "diagnostics": {
+        "accuracy": 0.676595744680851,
+        "accuracy_interval_95": [
+          0.6460252093348996,
+          0.7057287290378104
+        ],
+        "confusion_matrix": [
+          [
+            306,
+            153
+          ],
+          [
+            151,
+            330
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.6695842450765864,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6681222707423581,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.6832298136645962,
+            "recall": 0.6860706860706861,
+            "f1-score": 0.6846473029045643,
+            "support": 481.0
+          },
+          "accuracy": 0.676595744680851,
+          "macro avg": {
+            "precision": 0.6764070293705913,
+            "recall": 0.6763686763686764,
+            "f1-score": 0.6763847868234611,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.6765667115561957,
+            "recall": 0.676595744680851,
+            "f1-score": 0.6765781648594019,
+            "support": 940.0
+          }
+        },
+        "error_count": 304,
+        "slices": [
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.6477732793522267
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.6506550218340611
+          },
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.6516393442622951
+          },
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.6611570247933884
+          },
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.6755555555555556
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.6888888888888889
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.7074235807860262
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.7322175732217573
+          }
+        ],
+        "train_validation_gap": 0.11391142313025604,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 537,
+            "accuracy": 0.5977653631284916,
+            "mean_confidence": 0.5465341296075038
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 397,
+            "accuracy": 0.7783375314861462,
+            "mean_confidence": 0.6621307558361903
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 6,
+            "accuracy": 1.0,
+            "mean_confidence": 0.8148771166871068
+          }
+        ]
+      },
+      "candidate": {
+        "family": "logistic",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "fd0a5e981c83"
+      },
+      "seconds": 8.643343271687627,
+      "worker_wall_seconds": 9.936906162649393,
+      "trial": "trial_02",
+      "hypothesis": "Lowering logistic C from 1.0 to 0.1 will shrink TF-IDF coefficients, reduce the train-validation gap, and improve or preserve validation accuracy.",
+      "reason": "The logistic baseline achieves 0.694 validation accuracy but overfits heavily (0.935 train vs 0.694 validation, gap 0.241), so stronger regularization is the cheapest next test.",
+      "comparison": {
+        "accuracy_gain": -0.017021276595744705,
+        "fixed_errors": 48,
+        "new_errors": 64,
+        "prediction_disagreement": 0.11914893617021277,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      },
+      "relative_errors": {
+        "c206297dbb29": {
+          "fixed": 48,
+          "introduced": 64
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.9366341404650043,
+      "validation_accuracy": 0.6946808510638298,
+      "diagnostics": {
+        "accuracy": 0.6946808510638298,
+        "accuracy_interval_95": [
+          0.6644961319424959,
+          0.7232808001189858
+        ],
+        "confusion_matrix": [
+          [
+            312,
+            147
+          ],
+          [
+            140,
+            341
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.6902654867256637,
+            "recall": 0.6797385620915033,
+            "f1-score": 0.6849615806805708,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.6987704918032787,
+            "recall": 0.7089397089397089,
+            "f1-score": 0.7038183694530443,
+            "support": 481.0
+          },
+          "accuracy": 0.6946808510638298,
+          "macro avg": {
+            "precision": 0.6945179892644712,
+            "recall": 0.6943391355156061,
+            "f1-score": 0.6943899750668076,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.6946175159196347,
+            "recall": 0.6946808510638298,
+            "f1-score": 0.6946106396162727,
+            "support": 940.0
+          }
+        },
+        "error_count": 287,
+        "slices": [
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.68
+          },
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.680161943319838
+          },
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.6844262295081968
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.6844444444444444
+          },
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.6900826446280992
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.6943231441048034
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.7205240174672489
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.7238493723849372
+          }
+        ],
+        "train_validation_gap": 0.24195328940117444
+      },
+      "candidate": {
+        "family": "svm",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "2f48f63574d3"
+      },
+      "seconds": 8.464845485985279,
+      "worker_wall_seconds": 9.788019059225917,
+      "trial": "trial_03",
+      "hypothesis": "A linear SVM at C=0.1 on the same word+char TF-IDF will match or exceed 0.694 validation accuracy with a smaller generalization gap and provide algorithmic diversity for ensembling.",
+      "reason": "Logistic C=1.0 has a large train-validation gap (0.241) while C=0.1 narrows it but loses accuracy, so a differently regularized linear model is worth testing.",
+      "comparison": {
+        "accuracy_gain": 0.0010638297872340718,
+        "fixed_errors": 9,
+        "new_errors": 8,
+        "prediction_disagreement": 0.018085106382978722,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      },
+      "relative_errors": {
+        "c206297dbb29": {
+          "fixed": 9,
+          "introduced": 8
+        },
+        "fd0a5e981c83": {
+          "fixed": 66,
+          "introduced": 49
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.8710998674858451,
+      "validation_accuracy": 0.6925531914893617,
+      "diagnostics": {
+        "accuracy": 0.6925531914893617,
+        "accuracy_interval_95": [
+          0.6623203733783471,
+          0.7212185594256317
+        ],
+        "confusion_matrix": [
+          [
+            313,
+            146
+          ],
+          [
+            143,
+            338
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.6864035087719298,
+            "recall": 0.681917211328976,
+            "f1-score": 0.6841530054644809,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.6983471074380165,
+            "recall": 0.7027027027027027,
+            "f1-score": 0.7005181347150259,
+            "support": 481.0
+          },
+          "accuracy": 0.6925531914893617,
+          "macro avg": {
+            "precision": 0.6923753081049732,
+            "recall": 0.6923099570158393,
+            "f1-score": 0.6923355700897533,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.6925150736212785,
+            "recall": 0.6925531914893617,
+            "f1-score": 0.6925270769214088,
+            "support": 940.0
+          }
+        },
+        "error_count": 289,
+        "slices": [
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.6434426229508197
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.6768558951965066
+          },
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.6842105263157895
+          },
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.6859504132231405
+          },
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.6977777777777778
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.7112970711297071
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.7155555555555555
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.7292576419213974
+          }
+        ],
+        "train_validation_gap": 0.17854667599648344,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 342,
+            "accuracy": 0.5701754385964912,
+            "mean_confidence": 0.5495580920357013
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 500,
+            "accuracy": 0.736,
+            "mean_confidence": 0.6908289892453567
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 98,
+            "accuracy": 0.8979591836734694,
+            "mean_confidence": 0.8367529737426851
+          }
+        ]
+      },
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "svm",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "2f48f63574d3"
+          },
+          {
+            "family": "logistic",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "fd0a5e981c83"
+          }
+        ],
+        "weights": [
+          1.5,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "3b63af40d41e"
+      },
+      "seconds": 31.6087528988719,
+      "worker_wall_seconds": 32.89951440691948,
+      "trial": "trial_04",
+      "hypothesis": "Soft-voting the SVM with higher weight and the lower-C logistic will preserve SVM accuracy while recovering a subset of rows where the logistic is correct and the SVM is wrong.",
+      "reason": "The SVM (0.695) and low-C logistic (0.677) disagree on 11.9% of validation rows, and the SVM fixes 66 rows the logistic misses while introducing only 49, so their errors are complementary enough to test a weighted soft vote; the large train-validation gaps also favor combining regularized linear models rather than adding capacity.",
+      "comparison": {
+        "accuracy_gain": -0.0021276595744681437,
+        "fixed_errors": 27,
+        "new_errors": 29,
+        "prediction_disagreement": 0.059574468085106386,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.9162751475725817,
+      "validation_accuracy": 0.701063829787234,
+      "diagnostics": {
+        "accuracy": 0.701063829787234,
+        "accuracy_interval_95": [
+          0.6710278372273016,
+          0.7294630926066875
+        ],
+        "confusion_matrix": [
+          [
+            318,
+            141
+          ],
+          [
+            140,
+            341
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.6943231441048034,
+            "recall": 0.6928104575163399,
+            "f1-score": 0.693565976008724,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.7074688796680498,
+            "recall": 0.7089397089397089,
+            "f1-score": 0.7082035306334372,
+            "support": 481.0
+          },
+          "accuracy": 0.701063829787234,
+          "macro avg": {
+            "precision": 0.7008960118864267,
+            "recall": 0.7008750832280244,
+            "f1-score": 0.7008847533210807,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.7010498449621667,
+            "recall": 0.701063829787234,
+            "f1-score": 0.7010560438539231,
+            "support": 940.0
+          }
+        },
+        "error_count": 281,
+        "slices": [
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.6721311475409836
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.6855895196506551
+          },
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.6923076923076923
+          },
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.7022222222222222
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.7022222222222222
+          },
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.7024793388429752
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.7238493723849372
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.7292576419213974
+          }
+        ],
+        "train_validation_gap": 0.21521131778534763,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 262,
+            "accuracy": 0.5763358778625954,
+            "mean_confidence": 0.5448794951327992
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 450,
+            "accuracy": 0.6955555555555556,
+            "mean_confidence": 0.6965403587502332
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 228,
+            "accuracy": 0.8552631578947368,
+            "mean_confidence": 0.8680811520814651
+          }
+        ]
+      },
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "logistic",
+            "params": {
+              "C": 1.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "c206297dbb29"
+          },
+          {
+            "family": "svm",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "2f48f63574d3"
+          }
+        ],
+        "weights": [
+          1.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "d0999b94ea20"
+      },
+      "seconds": 33.16240818053484,
+      "worker_wall_seconds": 34.59945799224079,
+      "trial": "trial_05",
+      "hypothesis": "Soft-voting the two strongest diverse base models with equal weights will correct a subset of their complementary mistakes and exceed the single-model validation accuracy of 0.695.",
+      "reason": "The strongest base models, logistic C=1 (0.6936, train-validation gap 0.241) and SVM C=0.1 (0.6947, gap 0.242), have nearly symmetric complementary errors (9 fixed vs 8 introduced relative to each other), so an equal-weight soft ensemble is the most cost-effective way to test whether their disagreement can be converted into accuracy gain.",
+      "comparison": {
+        "accuracy_gain": 0.006382978723404209,
+        "fixed_errors": 20,
+        "new_errors": 14,
+        "prediction_disagreement": 0.036170212765957444,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.909288037585833,
+      "validation_accuracy": 0.701063829787234,
+      "diagnostics": {
+        "accuracy": 0.701063829787234,
+        "accuracy_interval_95": [
+          0.6710278372273016,
+          0.7294630926066875
+        ],
+        "confusion_matrix": [
+          [
+            319,
+            140
+          ],
+          [
+            141,
+            340
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.6934782608695652,
+            "recall": 0.6949891067538126,
+            "f1-score": 0.6942328618063112,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.7083333333333334,
+            "recall": 0.7068607068607069,
+            "f1-score": 0.7075962539021852,
+            "support": 481.0
+          },
+          "accuracy": 0.701063829787234,
+          "macro avg": {
+            "precision": 0.7009057971014493,
+            "recall": 0.7009249068072598,
+            "f1-score": 0.7009145578542482,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.7010796330558127,
+            "recall": 0.701063829787234,
+            "f1-score": 0.7010709379745191,
+            "support": 940.0
+          }
+        },
+        "error_count": 281,
+        "slices": [
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.6762295081967213
+          },
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.6882591093117408
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.6899563318777293
+          },
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.6942148760330579
+          },
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.7022222222222222
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.7066666666666667
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.7238493723849372
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.7292576419213974
+          }
+        ],
+        "train_validation_gap": 0.20822420779859896,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 263,
+            "accuracy": 0.5817490494296578,
+            "mean_confidence": 0.5454182690348193
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 448,
+            "accuracy": 0.6919642857142857,
+            "mean_confidence": 0.6959662286227754
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 229,
+            "accuracy": 0.8558951965065502,
+            "mean_confidence": 0.867272607175561
+          }
+        ]
+      },
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "svm",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "2f48f63574d3"
+          },
+          {
+            "family": "logistic",
+            "params": {
+              "C": 1.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "c206297dbb29"
+          }
+        ],
+        "weights": [
+          2.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "eb26e5ca92d8"
+      },
+      "seconds": 33.92848438769579,
+      "worker_wall_seconds": 35.41920644044876,
+      "trial": "trial_06",
+      "hypothesis": "Test whether feature or family diversity improves measured voting accuracy",
+      "reason": "Reserved ensemble trial: feature or family diversity",
+      "comparison": {
+        "accuracy_gain": 0.0,
+        "fixed_errors": 2,
+        "new_errors": 2,
+        "prediction_disagreement": 0.00425531914893617,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.8764004336826888,
+      "validation_accuracy": 0.6925531914893617,
+      "diagnostics": {
+        "accuracy": 0.6925531914893617,
+        "accuracy_interval_95": [
+          0.6623203733783471,
+          0.7212185594256317
+        ],
+        "confusion_matrix": [
+          [
+            314,
+            145
+          ],
+          [
+            144,
+            337
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.6855895196506551,
+            "recall": 0.6840958605664488,
+            "f1-score": 0.6848418756815703,
+            "support": 459.0
+          },
+          "1": {
+            "precision": 0.6991701244813278,
+            "recall": 0.7006237006237006,
+            "f1-score": 0.6998961578400831,
+            "support": 481.0
+          },
+          "accuracy": 0.6925531914893617,
+          "macro avg": {
+            "precision": 0.6923798220659914,
+            "recall": 0.6923597805950747,
+            "f1-score": 0.6923690167608267,
+            "support": 940.0
+          },
+          "weighted avg": {
+            "precision": 0.6925387440374142,
+            "recall": 0.6925531914893617,
+            "f1-score": 0.6925451838924689,
+            "support": 940.0
+          }
+        },
+        "error_count": 289,
+        "slices": [
+          {
+            "feature": "length_difference",
+            "group": "6b86b273",
+            "rows": 244,
+            "accuracy": 0.6516393442622951
+          },
+          {
+            "feature": "total_text_length",
+            "group": "d4735e3a",
+            "rows": 229,
+            "accuracy": 0.6768558951965066
+          },
+          {
+            "feature": "length_difference",
+            "group": "5feceb66",
+            "rows": 242,
+            "accuracy": 0.6818181818181818
+          },
+          {
+            "feature": "total_text_length",
+            "group": "6b86b273",
+            "rows": 247,
+            "accuracy": 0.6842105263157895
+          },
+          {
+            "feature": "total_text_length",
+            "group": "4e074085",
+            "rows": 225,
+            "accuracy": 0.6888888888888889
+          },
+          {
+            "feature": "length_difference",
+            "group": "d4735e3a",
+            "rows": 225,
+            "accuracy": 0.7111111111111111
+          },
+          {
+            "feature": "total_text_length",
+            "group": "5feceb66",
+            "rows": 239,
+            "accuracy": 0.7196652719665272
+          },
+          {
+            "feature": "length_difference",
+            "group": "4e074085",
+            "rows": 229,
+            "accuracy": 0.7292576419213974
+          }
+        ],
+        "train_validation_gap": 0.18384724219332715,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 322,
+            "accuracy": 0.5683229813664596,
+            "mean_confidence": 0.5486209979062824
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 495,
+            "accuracy": 0.7292929292929293,
+            "mean_confidence": 0.6902812913738796
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 123,
+            "accuracy": 0.8699186991869918,
+            "mean_confidence": 0.8400771076944549
+          }
+        ]
+      },
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "svm",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "2f48f63574d3"
+          },
+          {
+            "family": "logistic",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "fd0a5e981c83"
+          }
+        ],
+        "weights": [
+          2.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "e67231c7d0c5"
+      },
+      "seconds": 33.404079269617796,
+      "worker_wall_seconds": 34.839493710547686,
+      "trial": "trial_07",
+      "hypothesis": "Test whether validation error complementarity improves measured voting accuracy",
+      "reason": "Reserved ensemble trial: validation error complementarity",
+      "comparison": {
+        "accuracy_gain": -0.008510638297872353,
+        "fixed_errors": 7,
+        "new_errors": 15,
+        "prediction_disagreement": 0.023404255319148935,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      }
+    }
+  ],
+  "confirmations": [
+    {
+      "status": "ok",
+      "cv_mean": 0.6989519335019877,
+      "cv_std": 0.005368577269041624,
+      "fold_scores": [
+        0.6913624864474159,
+        0.7029273581496205,
+        0.7025659559089267
+      ],
+      "method": "stratified_kfold",
+      "training_rows_only": true,
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "logistic",
+            "params": {
+              "C": 1.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "c206297dbb29"
+          },
+          {
+            "family": "svm",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "2f48f63574d3"
+          }
+        ],
+        "weights": [
+          1.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "d0999b94ea20"
+      },
+      "seconds": 44.66799877397716,
+      "worker_wall_seconds": 46.16759080067277,
+      "validation_accuracy": 0.701063829787234,
+      "trial": "trial_05",
+      "selection_score": 0.7005358557159225
+    },
+    {
+      "status": "ok",
+      "cv_mean": 0.6970244548849536,
+      "cv_std": 0.005632415240361867,
+      "fold_scores": [
+        0.6891940730032526,
+        0.6996747379833755,
+        0.7022045536682328
+      ],
+      "method": "stratified_kfold",
+      "training_rows_only": true,
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "svm",
+            "params": {
+              "C": 0.1,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "2f48f63574d3"
+          },
+          {
+            "family": "logistic",
+            "params": {
+              "C": 1.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "min_df": 2,
+              "max_features": 60000,
+              "word_ngram": 2,
+              "char_min": 3,
+              "char_max": 5,
+              "style_weight": 0.1,
+              "char_weight": 1.0,
+              "vectorizer": "both",
+              "nb_weight": false
+            },
+            "id": "c206297dbb29"
+          }
+        ],
+        "weights": [
+          2.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "eb26e5ca92d8"
+      },
+      "seconds": 41.46653813123703,
+      "worker_wall_seconds": 42.77175112999976,
+      "validation_accuracy": 0.701063829787234,
+      "trial": "trial_06",
+      "selection_score": 0.7000539860616639
+    }
+  ],
+  "pending": null,
+  "elapsed_seconds": 464.6527246478945,
+  "fingerprint": {
+    "source": {
+      "superagent/__init__.py": "41e2ce27d1dff707544fd8d7f8c513221139fd436cde1e880ffefdf94bfaf266",
+      "superagent/__main__.py": "982976b5921afbc741885fea6bf3377366cd60bec745f35f456b973dc67f08cd",
+      "superagent/accounting.py": "1d9b413c75803d6c85691a36880fe44e062f5dfa09d4f63a382d50462e491597",
+      "superagent/advanced_models.py": "dbb871004d8eb27cee0ffc1daa6110072e511960a3e42347598c4fde3e9e1cb5",
+      "superagent/audit.py": "0648dd4c384b60db5610866d98b613d61872bd5ab94ea88a2175624b724b79de",
+      "superagent/data.py": "11b9a435a5b62fae8ec890a8fa025928a84a6ff4e59a5208471718a4a33fc58c",
+      "superagent/diagnostics.py": "fe0d422dc1cd554ccee9a33f0a4cfa4d986a18db785fc2e17c5929b27e88a139",
+      "superagent/models.py": "49ad6a7b935ea75349bae9556551ca67272a054f6c9b5dcb49c55abca309c14e",
+      "superagent/planner.py": "db49ab7124aa69c93a88ec172ff0b7986c5007e592f1f6d5f8743dbc7c990aae",
+      "superagent/reporting.py": "b6b4c9f8bf34d26218c3b9b5600279930dfb5ad01f073652772947593feda440",
+      "superagent/research.py": "bc7bafaa9ecea67fed0bffb012f325d0bae8f88f40ebdd03d51c9493698c051e",
+      "superagent/research_worker.py": "332d302a2db215890de08026217ede23039240418b4bc871d2c9d80581beff93",
+      "superagent/runner.py": "099c8683c97501d26f93e6520ec832bd95b8c96d01b8663b08bbc629a6d34c18",
+      "superagent/specs.py": "97c213721e0ee0b81f103f7714d8053b6ec04eddaf5cb2cd6b2842330f9f974a",
+      "superagent/verification.py": "b23cc56abe17b1e56f3ac3aa66f4d2a755b403a7ec75df7121661914caea4a39",
+      "requirements.txt": "40f9c2cea9770585e457d86aead7487c550f60990d99138a90348a1526356adb"
+    },
+    "inputs": {
+      "train": [
+        "cf728ca87cc5f187cae90b86a38406ba2ef981601cc662a6815b429bee748d0c"
+      ],
+      "val": [
+        "155b4c658c5308af5af5db38009c513d2888a13ea981c2471102cf00db056a14"
+      ]
+    },
+    "task": "6ccf734764bd7e85f38b74024bd90dbcde85478cb0c78ef0c103ae46c748b422"
+  },
+  "settings": {
+    "command": "research",
+    "task": "/home/bld/data/data4/admin/grp/python/FinalProject/configs/headlines.json",
+    "output": "runs/final_headlines_v100",
+    "planner": "llm",
+    "provider": "/home/bld/data/data4/admin/grp/python/FinalProject/configs/provider.research.json",
+    "max_trials": 8,
+    "trial_seconds": 300,
+    "time_budget": 1800,
+    "threads": 4,
+    "seed": 3102,
+    "confirm_top": 2,
+    "cv_folds": 3
+  },
+  "planner_halted": false,
+  "provider_hash": "03e1626d0285fa5d47e61aac3940100a2876b2985aa0d0406f4d69577bd1c0f5",
+  "selected": {
+    "status": "ok",
+    "cv_mean": 0.6989519335019877,
+    "cv_std": 0.005368577269041624,
+    "fold_scores": [
+      0.6913624864474159,
+      0.7029273581496205,
+      0.7025659559089267
+    ],
+    "method": "stratified_kfold",
+    "training_rows_only": true,
+    "candidate": {
+      "family": "ensemble",
+      "members": [
+        {
+          "family": "logistic",
+          "params": {
+            "C": 1.0,
+            "class_weight": "none"
+          },
+          "features": {
+            "min_df": 2,
+            "max_features": 60000,
+            "word_ngram": 2,
+            "char_min": 3,
+            "char_max": 5,
+            "style_weight": 0.1,
+            "char_weight": 1.0,
+            "vectorizer": "both",
+            "nb_weight": false
+          },
+          "id": "c206297dbb29"
+        },
+        {
+          "family": "svm",
+          "params": {
+            "C": 0.1,
+            "class_weight": "none"
+          },
+          "features": {
+            "min_df": 2,
+            "max_features": 60000,
+            "word_ngram": 2,
+            "char_min": 3,
+            "char_max": 5,
+            "style_weight": 0.1,
+            "char_weight": 1.0,
+            "vectorizer": "both",
+            "nb_weight": false
+          },
+          "id": "2f48f63574d3"
+        }
+      ],
+      "weights": [
+        1.0,
+        1.0
+      ],
+      "voting": "soft",
+      "id": "d0999b94ea20"
+    },
+    "seconds": 44.66799877397716,
+    "worker_wall_seconds": 46.16759080067277,
+    "validation_accuracy": 0.701063829787234,
+    "trial": "trial_05",
+    "selection_score": 0.7005358557159225
+  }
+}

@@ -1,0 +1,1809 @@
+{
+  "phase": "complete",
+  "history": [
+    {
+      "status": "ok",
+      "train_accuracy": 0.5684366145127511,
+      "validation_accuracy": 0.5684729064039409,
+      "diagnostics": {
+        "accuracy": 0.5684729064039409,
+        "accuracy_interval_95": [
+          0.5468175259422764,
+          0.5898696182286364
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            876
+          ],
+          [
+            0,
+            1154
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.5684729064039409,
+            "recall": 1.0,
+            "f1-score": 0.7248743718592965,
+            "support": 1154.0
+          },
+          "accuracy": 0.5684729064039409,
+          "macro avg": {
+            "precision": 0.28423645320197044,
+            "recall": 0.5,
+            "f1-score": 0.36243718592964824,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.32316144531534374,
+            "recall": 0.5684729064039409,
+            "f1-score": 0.4120714409485853,
+            "support": 2030.0
+          }
+        },
+        "error_count": 876,
+        "slices": [
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.38461538461538464
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.3941908713692946
+          },
+          {
+            "feature": "column_18",
+            "group": "6b86b273",
+            "rows": 226,
+            "accuracy": 0.42035398230088494
+          },
+          {
+            "feature": "column_2",
+            "group": "95d64cac",
+            "rows": 310,
+            "accuracy": 0.4258064516129032
+          },
+          {
+            "feature": "column_10",
+            "group": "55a201df",
+            "rows": 128,
+            "accuracy": 0.46875
+          },
+          {
+            "feature": "column_12",
+            "group": "6497e4b3",
+            "rows": 447,
+            "accuracy": 0.4697986577181208
+          },
+          {
+            "feature": "column_10",
+            "group": "60f71762",
+            "rows": 128,
+            "accuracy": 0.4765625
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.4798657718120805
+          },
+          {
+            "feature": "column_10",
+            "group": "4bba88f8",
+            "rows": 290,
+            "accuracy": 0.4896551724137931
+          },
+          {
+            "feature": "column_2",
+            "group": "ac98a4f5",
+            "rows": 665,
+            "accuracy": 0.49022556390977445
+          }
+        ],
+        "train_validation_gap": -3.6291891189810244e-05,
+        "confidence_bins": [
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 2030,
+            "accuracy": 0.5684729064039409,
+            "mean_confidence": 1.0
+          }
+        ]
+      },
+      "candidate": {
+        "family": "dummy",
+        "params": {
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": false,
+          "interactions": []
+        },
+        "id": "ec5ac11e2d80"
+      },
+      "seconds": 0.0349243376404047,
+      "worker_wall_seconds": 1.2677155751734972,
+      "trial": "trial_00",
+      "hypothesis": "Measure majority reference accuracy",
+      "reason": "Mandatory reference baseline"
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.8230873475421954,
+      "validation_accuracy": 0.7467980295566502,
+      "diagnostics": {
+        "accuracy": 0.7467980295566502,
+        "accuracy_interval_95": [
+          0.7274273889229027,
+          0.7652363465420421
+        ],
+        "confusion_matrix": [
+          [
+            548,
+            328
+          ],
+          [
+            186,
+            968
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.7465940054495913,
+            "recall": 0.6255707762557078,
+            "f1-score": 0.6807453416149069,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.7469135802469136,
+            "recall": 0.8388214904679376,
+            "f1-score": 0.7902040816326531,
+            "support": 1154.0
+          },
+          "accuracy": 0.7467980295566502,
+          "macro avg": {
+            "precision": 0.7467537928482524,
+            "recall": 0.7321961333618228,
+            "f1-score": 0.73547471162378,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.7467756750634386,
+            "recall": 0.7467980295566502,
+            "f1-score": 0.7429696696841084,
+            "support": 2030.0
+          }
+        },
+        "error_count": 514,
+        "slices": [
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.6615384615384615
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.6804979253112033
+          },
+          {
+            "feature": "column_1",
+            "group": "bea6de2e",
+            "rows": 316,
+            "accuracy": 0.7025316455696202
+          },
+          {
+            "feature": "column_12",
+            "group": "60dc29ed",
+            "rows": 300,
+            "accuracy": 0.7033333333333334
+          },
+          {
+            "feature": "column_10",
+            "group": "55e35f43",
+            "rows": 277,
+            "accuracy": 0.703971119133574
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.7046979865771812
+          },
+          {
+            "feature": "column_10",
+            "group": "ce42ba1a",
+            "rows": 269,
+            "accuracy": 0.7063197026022305
+          },
+          {
+            "feature": "column_11",
+            "group": "a525a3a0",
+            "rows": 567,
+            "accuracy": 0.7160493827160493
+          },
+          {
+            "feature": "column_5",
+            "group": "76a50887",
+            "rows": 184,
+            "accuracy": 0.717391304347826
+          },
+          {
+            "feature": "column_5",
+            "group": "3d914f93",
+            "rows": 181,
+            "accuracy": 0.7182320441988951
+          }
+        ],
+        "train_validation_gap": 0.07628931798554517,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 362,
+            "accuracy": 0.5497237569060773,
+            "mean_confidence": 0.5504702026707681
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 907,
+            "accuracy": 0.6979051819184123,
+            "mean_confidence": 0.7032475990967026
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 761,
+            "accuracy": 0.8988173455978975,
+            "mean_confidence": 0.8808585219414
+          }
+        ]
+      },
+      "candidate": {
+        "family": "catboost",
+        "params": {
+          "iterations": 800,
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 5.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": false,
+          "interactions": []
+        },
+        "id": "e99142c3d2dd"
+      },
+      "seconds": 9.263183297589421,
+      "worker_wall_seconds": 10.638940235599875,
+      "trial": "trial_01",
+      "hypothesis": "A gradient-boosted tree model on mixed-categorical features will capture the modest per-column signal (top MI ~0.035 on column 2) and clear the 0.5685 majority baseline.",
+      "reason": "Only the dummy majority baseline exists (0.5685 val, zero gap), so a first real learner is needed; the profile is mostly low-cardinality categoricals with weak mutual information, which suits CatBoost's native categorical handling."
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.7901934212147345,
+      "validation_accuracy": 0.7364532019704434,
+      "diagnostics": {
+        "accuracy": 0.7364532019704434,
+        "accuracy_interval_95": [
+          0.7168544500624802,
+          0.7551587096644131
+        ],
+        "confusion_matrix": [
+          [
+            527,
+            349
+          ],
+          [
+            186,
+            968
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.7391304347826086,
+            "recall": 0.6015981735159818,
+            "f1-score": 0.6633102580239144,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.7350037965072134,
+            "recall": 0.8388214904679376,
+            "f1-score": 0.7834884662080129,
+            "support": 1154.0
+          },
+          "accuracy": 0.7364532019704434,
+          "macro avg": {
+            "precision": 0.737067115644911,
+            "recall": 0.7202098319919596,
+            "f1-score": 0.7233993621159637,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.736784552728517,
+            "recall": 0.7364532019704434,
+            "f1-score": 0.7316283133167468,
+            "support": 2030.0
+          }
+        },
+        "error_count": 535,
+        "slices": [
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.6461538461538462
+          },
+          {
+            "feature": "column_5",
+            "group": "3d914f93",
+            "rows": 181,
+            "accuracy": 0.6795580110497238
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.6946308724832215
+          },
+          {
+            "feature": "column_1",
+            "group": "bea6de2e",
+            "rows": 316,
+            "accuracy": 0.6962025316455697
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.6970954356846473
+          },
+          {
+            "feature": "column_9",
+            "group": "d5706cdb",
+            "rows": 172,
+            "accuracy": 0.6976744186046512
+          },
+          {
+            "feature": "column_11",
+            "group": "a525a3a0",
+            "rows": 567,
+            "accuracy": 0.6984126984126984
+          },
+          {
+            "feature": "column_3",
+            "group": "05aecc24",
+            "rows": 897,
+            "accuracy": 0.7023411371237458
+          },
+          {
+            "feature": "column_5",
+            "group": "6f4b6612",
+            "rows": 451,
+            "accuracy": 0.7028824833702882
+          },
+          {
+            "feature": "column_9",
+            "group": "f98747c8",
+            "rows": 92,
+            "accuracy": 0.7065217391304348
+          }
+        ],
+        "train_validation_gap": 0.053740219244291065,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 396,
+            "accuracy": 0.5227272727272727,
+            "mean_confidence": 0.5474999147638046
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 939,
+            "accuracy": 0.7156549520766773,
+            "mean_confidence": 0.7029075490972775
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 695,
+            "accuracy": 0.8863309352517985,
+            "mean_confidence": 0.8685156097364568
+          }
+        ]
+      },
+      "candidate": {
+        "family": "catboost",
+        "params": {
+          "iterations": 800,
+          "depth": 4,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 20.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": false,
+          "interactions": []
+        },
+        "id": "9c2d65a46d1f"
+      },
+      "seconds": 5.870718952268362,
+      "worker_wall_seconds": 7.182120179757476,
+      "trial": "trial_02",
+      "hypothesis": "Reducing depth to 4 and raising L2 regularization will shrink the generalization gap and improve validation accuracy beyond 0.7468.",
+      "reason": "The first CatBoost run shows a 0.076 train-validation gap, indicating overfitting on 21 mostly categorical columns, so regularization is the highest-value next step.",
+      "comparison": {
+        "accuracy_gain": -0.010344827586206806,
+        "fixed_errors": 53,
+        "new_errors": 74,
+        "prediction_disagreement": 0.06256157635467981,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      },
+      "relative_errors": {
+        "e99142c3d2dd": {
+          "fixed": 53,
+          "introduced": 74
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.9460391770358507,
+      "validation_accuracy": 0.7438423645320197,
+      "diagnostics": {
+        "accuracy": 0.7438423645320197,
+        "accuracy_interval_95": [
+          0.7244051345452813,
+          0.7623584364230773
+        ],
+        "confusion_matrix": [
+          [
+            553,
+            323
+          ],
+          [
+            197,
+            957
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.7373333333333333,
+            "recall": 0.6312785388127854,
+            "f1-score": 0.6801968019680197,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.74765625,
+            "recall": 0.8292894280762565,
+            "f1-score": 0.7863599013968776,
+            "support": 1154.0
+          },
+          "accuracy": 0.7438423645320197,
+          "macro avg": {
+            "precision": 0.7424947916666667,
+            "recall": 0.730283983444521,
+            "f1-score": 0.7332783516824486,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.7432016317733989,
+            "recall": 0.7438423645320197,
+            "f1-score": 0.740547647653193,
+            "support": 2030.0
+          }
+        },
+        "error_count": 520,
+        "slices": [
+          {
+            "feature": "column_12",
+            "group": "60dc29ed",
+            "rows": 300,
+            "accuracy": 0.6666666666666666
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.6721991701244814
+          },
+          {
+            "feature": "column_6",
+            "group": "27721077",
+            "rows": 354,
+            "accuracy": 0.6836158192090396
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.6879194630872483
+          },
+          {
+            "feature": "column_15",
+            "group": "60dc29ed",
+            "rows": 120,
+            "accuracy": 0.6916666666666667
+          },
+          {
+            "feature": "column_9",
+            "group": "6c37a13d",
+            "rows": 251,
+            "accuracy": 0.7051792828685259
+          },
+          {
+            "feature": "column_8",
+            "group": "e7650ae9",
+            "rows": 712,
+            "accuracy": 0.7064606741573034
+          },
+          {
+            "feature": "column_5",
+            "group": "76a50887",
+            "rows": 184,
+            "accuracy": 0.7065217391304348
+          },
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.7076923076923077
+          },
+          {
+            "feature": "column_19",
+            "group": "6b86b273",
+            "rows": 450,
+            "accuracy": 0.7088888888888889
+          }
+        ],
+        "train_validation_gap": 0.20219681250383104,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 385,
+            "accuracy": 0.509090909090909,
+            "mean_confidence": 0.5512432771286094
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 966,
+            "accuracy": 0.7287784679089027,
+            "mean_confidence": 0.7024608948332269
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 679,
+            "accuracy": 0.898379970544919,
+            "mean_confidence": 0.8806788025309534
+          }
+        ]
+      },
+      "candidate": {
+        "family": "random_forest",
+        "params": {
+          "n_estimators": 600,
+          "min_samples_leaf": 3,
+          "max_features": 0.6,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": true,
+          "interactions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        },
+        "id": "8e2b25f11fcb"
+      },
+      "seconds": 40.93525573052466,
+      "worker_wall_seconds": 42.25590972416103,
+      "trial": "trial_03",
+      "hypothesis": "A random forest using frequency encoding and interactions among the highest-MI columns 2, 1, and 12 will reduce the boosting overfit gap while matching or exceeding 0.7468 validation accuracy.",
+      "reason": "The best CatBoost model has a 0.076 train-validation gap and depth reduction lowered accuracy, so a variance-reducing bagged tree ensemble with train-only frequency encoding and targeted top-MI interactions is a cost-effective alternative.",
+      "comparison": {
+        "accuracy_gain": -0.002955665024630516,
+        "fixed_errors": 124,
+        "new_errors": 130,
+        "prediction_disagreement": 0.12512315270935961,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      },
+      "relative_errors": {
+        "e99142c3d2dd": {
+          "fixed": 124,
+          "introduced": 130
+        },
+        "9c2d65a46d1f": {
+          "fixed": 143,
+          "introduced": 128
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.8872736232598251,
+      "validation_accuracy": 0.7482758620689656,
+      "diagnostics": {
+        "accuracy": 0.7482758620689656,
+        "accuracy_interval_95": [
+          0.7289389469654453,
+          0.7666748707477928
+        ],
+        "confusion_matrix": [
+          [
+            547,
+            329
+          ],
+          [
+            182,
+            972
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.7503429355281207,
+            "recall": 0.6244292237442922,
+            "f1-score": 0.6816199376947041,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.7471176018447349,
+            "recall": 0.8422876949740035,
+            "f1-score": 0.7918533604887984,
+            "support": 1154.0
+          },
+          "accuracy": 0.7482758620689656,
+          "macro avg": {
+            "precision": 0.7487302686864278,
+            "recall": 0.7333584593591478,
+            "f1-score": 0.7367366490917513,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.7485094207150038,
+            "recall": 0.7482758620689656,
+            "f1-score": 0.7442846519333173,
+            "support": 2030.0
+          }
+        },
+        "error_count": 511,
+        "slices": [
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.6615384615384615
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.6846473029045643
+          },
+          {
+            "feature": "column_5",
+            "group": "76a50887",
+            "rows": 184,
+            "accuracy": 0.6902173913043478
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.6912751677852349
+          },
+          {
+            "feature": "column_10",
+            "group": "ce42ba1a",
+            "rows": 269,
+            "accuracy": 0.6951672862453532
+          },
+          {
+            "feature": "column_12",
+            "group": "60dc29ed",
+            "rows": 300,
+            "accuracy": 0.7
+          },
+          {
+            "feature": "column_5",
+            "group": "3d914f93",
+            "rows": 181,
+            "accuracy": 0.7071823204419889
+          },
+          {
+            "feature": "column_10",
+            "group": "8bec70ad",
+            "rows": 124,
+            "accuracy": 0.7096774193548387
+          },
+          {
+            "feature": "column_11",
+            "group": "a525a3a0",
+            "rows": 567,
+            "accuracy": 0.7125220458553791
+          },
+          {
+            "feature": "column_8",
+            "group": "e7650ae9",
+            "rows": 712,
+            "accuracy": 0.7176966292134831
+          }
+        ],
+        "train_validation_gap": 0.1389977611908595,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 399,
+            "accuracy": 0.5112781954887218,
+            "mean_confidence": 0.550680991830367
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 959,
+            "accuracy": 0.7309697601668405,
+            "mean_confidence": 0.7064975648091545
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 672,
+            "accuracy": 0.9136904761904762,
+            "mean_confidence": 0.8747330131953225
+          }
+        ]
+      },
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "catboost",
+            "params": {
+              "iterations": 800,
+              "depth": 6,
+              "learning_rate": 0.05,
+              "l2_leaf_reg": 5.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "mixed",
+              "frequency": false,
+              "interactions": []
+            },
+            "id": "e99142c3d2dd"
+          },
+          {
+            "family": "random_forest",
+            "params": {
+              "n_estimators": 600,
+              "min_samples_leaf": 3,
+              "max_features": 0.6,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "mixed",
+              "frequency": true,
+              "interactions": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  12
+                ]
+              ]
+            },
+            "id": "8e2b25f11fcb"
+          }
+        ],
+        "weights": [
+          1.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "498946ea5403"
+      },
+      "seconds": 49.46432526782155,
+      "worker_wall_seconds": 50.777698488906026,
+      "trial": "trial_04",
+      "hypothesis": "Soft-voting the depth-6 CatBoost with the frequency/interaction Random Forest at near-equal weights will exceed the 0.7468 best single-model validation accuracy by cancelling each member's idiosyncratic errors.",
+      "reason": "The depth-6 CatBoost (0.7468) and the frequency/interaction Random Forest (0.7438) are strongly complementary on the reused validation (RF fixes 124 of CatBoost's errors while introducing 130), and both overfit (gaps 0.076 and 0.202), so averaging them should cut variance without new feature work.",
+      "comparison": {
+        "accuracy_gain": 0.001477832512315369,
+        "fixed_errors": 63,
+        "new_errors": 60,
+        "prediction_disagreement": 0.06059113300492611,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.8202537883454478,
+      "validation_accuracy": 0.7492610837438424,
+      "diagnostics": {
+        "accuracy": 0.7492610837438424,
+        "accuracy_interval_95": [
+          0.7299468130335136,
+          0.7676337261785864
+        ],
+        "confusion_matrix": [
+          [
+            546,
+            330
+          ],
+          [
+            179,
+            975
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.7531034482758621,
+            "recall": 0.6232876712328768,
+            "f1-score": 0.6820737039350406,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.7471264367816092,
+            "recall": 0.8448873483535528,
+            "f1-score": 0.7930052867019114,
+            "support": 1154.0
+          },
+          "accuracy": 0.7492610837438424,
+          "macro avg": {
+            "precision": 0.7501149425287357,
+            "recall": 0.7340875097932148,
+            "f1-score": 0.737539495318476,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.7497056791801143,
+            "recall": 0.7492610837438424,
+            "f1-score": 0.745135303202513,
+            "support": 2030.0
+          }
+        },
+        "error_count": 509,
+        "slices": [
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.6923076923076923
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.6929460580912863
+          },
+          {
+            "feature": "column_12",
+            "group": "60dc29ed",
+            "rows": 300,
+            "accuracy": 0.6966666666666667
+          },
+          {
+            "feature": "column_5",
+            "group": "3d914f93",
+            "rows": 181,
+            "accuracy": 0.7071823204419889
+          },
+          {
+            "feature": "column_10",
+            "group": "55e35f43",
+            "rows": 277,
+            "accuracy": 0.7111913357400722
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.7114093959731543
+          },
+          {
+            "feature": "column_1",
+            "group": "bea6de2e",
+            "rows": 316,
+            "accuracy": 0.7151898734177216
+          },
+          {
+            "feature": "column_9",
+            "group": "2a164d54",
+            "rows": 250,
+            "accuracy": 0.716
+          },
+          {
+            "feature": "column_10",
+            "group": "ce42ba1a",
+            "rows": 269,
+            "accuracy": 0.7211895910780669
+          },
+          {
+            "feature": "column_3",
+            "group": "05aecc24",
+            "rows": 897,
+            "accuracy": 0.7224080267558528
+          }
+        ],
+        "train_validation_gap": 0.07099270460160545,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 371,
+            "accuracy": 0.5336927223719676,
+            "mean_confidence": 0.550342535667845
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 904,
+            "accuracy": 0.7201327433628318,
+            "mean_confidence": 0.703898329411796
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 755,
+            "accuracy": 0.8900662251655629,
+            "mean_confidence": 0.8719872442593593
+          }
+        ]
+      },
+      "candidate": {
+        "family": "catboost",
+        "params": {
+          "iterations": 1000,
+          "depth": 5,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "categorical",
+          "frequency": true,
+          "interactions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        },
+        "id": "cf5611bf643f"
+      },
+      "seconds": 11.476805914193392,
+      "worker_wall_seconds": 12.998381398618221,
+      "trial": "trial_05",
+      "hypothesis": "Treating numeric-coded columns as categorical, adding train-only frequency encoding, and including interactions among the highest-MI columns 1, 2, and 12 will capture joint signal and exceed the 0.7483 ensemble validation accuracy.",
+      "reason": "The best CatBoost shows a 0.076 train-validation gap while the complementary RF adds diversity but has a 0.202 gap, so a more regularized CatBoost with categorical treatment of coded columns and top-MI interactions may improve accuracy without increasing overfit.",
+      "comparison": {
+        "accuracy_gain": 0.0009852216748768017,
+        "fixed_errors": 67,
+        "new_errors": 65,
+        "prediction_disagreement": 0.06502463054187192,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      },
+      "relative_errors": {
+        "e99142c3d2dd": {
+          "fixed": 56,
+          "introduced": 51
+        },
+        "8e2b25f11fcb": {
+          "fixed": 123,
+          "introduced": 112
+        },
+        "9c2d65a46d1f": {
+          "fixed": 70,
+          "introduced": 44
+        }
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.8224713564124677,
+      "validation_accuracy": 0.7502463054187192,
+      "diagnostics": {
+        "accuracy": 0.7502463054187192,
+        "accuracy_interval_95": [
+          0.7309548082522446,
+          0.7685924524587173
+        ],
+        "confusion_matrix": [
+          [
+            550,
+            326
+          ],
+          [
+            181,
+            973
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.7523939808481532,
+            "recall": 0.6278538812785388,
+            "f1-score": 0.6845052893590542,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.7490377213240954,
+            "recall": 0.8431542461005199,
+            "f1-score": 0.7933143090093763,
+            "support": 1154.0
+          },
+          "accuracy": 0.7502463054187192,
+          "macro avg": {
+            "precision": 0.7507158510861243,
+            "recall": 0.7355040636895294,
+            "f1-score": 0.7389097991842153,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.7504860382418661,
+            "recall": 0.7502463054187192,
+            "f1-score": 0.7463602690026363,
+            "support": 2030.0
+          }
+        },
+        "error_count": 507,
+        "slices": [
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.6615384615384615
+          },
+          {
+            "feature": "column_12",
+            "group": "60dc29ed",
+            "rows": 300,
+            "accuracy": 0.69
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.6929460580912863
+          },
+          {
+            "feature": "column_10",
+            "group": "55e35f43",
+            "rows": 277,
+            "accuracy": 0.6967509025270758
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.7114093959731543
+          },
+          {
+            "feature": "column_1",
+            "group": "bea6de2e",
+            "rows": 316,
+            "accuracy": 0.7120253164556962
+          },
+          {
+            "feature": "column_10",
+            "group": "ce42ba1a",
+            "rows": 269,
+            "accuracy": 0.7137546468401487
+          },
+          {
+            "feature": "column_5",
+            "group": "3d914f93",
+            "rows": 181,
+            "accuracy": 0.7182320441988951
+          },
+          {
+            "feature": "column_11",
+            "group": "a525a3a0",
+            "rows": 567,
+            "accuracy": 0.7213403880070547
+          },
+          {
+            "feature": "column_5",
+            "group": "76a50887",
+            "rows": 184,
+            "accuracy": 0.7228260869565217
+          }
+        ],
+        "train_validation_gap": 0.07222505099374854,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 365,
+            "accuracy": 0.5342465753424658,
+            "mean_confidence": 0.5504796836653975
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 914,
+            "accuracy": 0.7166301969365426,
+            "mean_confidence": 0.7026216792194298
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 751,
+            "accuracy": 0.8961384820239681,
+            "mean_confidence": 0.8740022165931557
+          }
+        ]
+      },
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "catboost",
+            "params": {
+              "iterations": 1000,
+              "depth": 5,
+              "learning_rate": 0.03,
+              "l2_leaf_reg": 10.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "categorical",
+              "frequency": true,
+              "interactions": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  12
+                ]
+              ]
+            },
+            "id": "cf5611bf643f"
+          },
+          {
+            "family": "catboost",
+            "params": {
+              "iterations": 800,
+              "depth": 6,
+              "learning_rate": 0.05,
+              "l2_leaf_reg": 5.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "mixed",
+              "frequency": false,
+              "interactions": []
+            },
+            "id": "e99142c3d2dd"
+          }
+        ],
+        "weights": [
+          2.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "42f00d12ab57"
+      },
+      "seconds": 20.420404631644487,
+      "worker_wall_seconds": 21.767294695600867,
+      "trial": "trial_06",
+      "hypothesis": "Test whether feature or family diversity improves measured voting accuracy",
+      "reason": "Reserved ensemble trial: feature or family diversity",
+      "comparison": {
+        "accuracy_gain": 0.0009852216748768017,
+        "fixed_errors": 20,
+        "new_errors": 18,
+        "prediction_disagreement": 0.0187192118226601,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      }
+    },
+    {
+      "status": "ok",
+      "train_accuracy": 0.8643587532339534,
+      "validation_accuracy": 0.7591133004926108,
+      "diagnostics": {
+        "accuracy": 0.7591133004926108,
+        "accuracy_interval_95": [
+          0.7400326625991687,
+          0.7772150916015519
+        ],
+        "confusion_matrix": [
+          [
+            559,
+            317
+          ],
+          [
+            172,
+            982
+          ]
+        ],
+        "class_report": {
+          "0": {
+            "precision": 0.7647058823529411,
+            "recall": 0.6381278538812786,
+            "f1-score": 0.6957062850031114,
+            "support": 876.0
+          },
+          "1": {
+            "precision": 0.7559661277906081,
+            "recall": 0.8509532062391681,
+            "f1-score": 0.8006522625356706,
+            "support": 1154.0
+          },
+          "accuracy": 0.7591133004926108,
+          "macro avg": {
+            "precision": 0.7603360050717747,
+            "recall": 0.7445405300602234,
+            "f1-score": 0.748179273769391,
+            "support": 2030.0
+          },
+          "weighted avg": {
+            "precision": 0.7597375686756346,
+            "recall": 0.7591133004926108,
+            "f1-score": 0.755365229866448,
+            "support": 2030.0
+          }
+        },
+        "error_count": 489,
+        "slices": [
+          {
+            "feature": "column_9",
+            "group": "a9f71bc2",
+            "rows": 65,
+            "accuracy": 0.6615384615384615
+          },
+          {
+            "feature": "column_12",
+            "group": "60dc29ed",
+            "rows": 300,
+            "accuracy": 0.7
+          },
+          {
+            "feature": "column_2",
+            "group": "4cfd9f43",
+            "rows": 241,
+            "accuracy": 0.7095435684647303
+          },
+          {
+            "feature": "column_5",
+            "group": "76a50887",
+            "rows": 184,
+            "accuracy": 0.717391304347826
+          },
+          {
+            "feature": "column_10",
+            "group": "ce42ba1a",
+            "rows": 269,
+            "accuracy": 0.7174721189591078
+          },
+          {
+            "feature": "column_11",
+            "group": "a525a3a0",
+            "rows": 567,
+            "accuracy": 0.7195767195767195
+          },
+          {
+            "feature": "column_9",
+            "group": "d5706cdb",
+            "rows": 172,
+            "accuracy": 0.7209302325581395
+          },
+          {
+            "feature": "column_13",
+            "group": "a525a3a0",
+            "rows": 298,
+            "accuracy": 0.7214765100671141
+          },
+          {
+            "feature": "column_5",
+            "group": "3d914f93",
+            "rows": 181,
+            "accuracy": 0.7237569060773481
+          },
+          {
+            "feature": "column_1",
+            "group": "bea6de2e",
+            "rows": 316,
+            "accuracy": 0.7246835443037974
+          }
+        ],
+        "train_validation_gap": 0.10524545274134256,
+        "confidence_bins": [
+          {
+            "range": [
+              0,
+              0.6
+            ],
+            "rows": 383,
+            "accuracy": 0.5744125326370757,
+            "mean_confidence": 0.5498204133770056
+          },
+          {
+            "range": [
+              0.6,
+              0.8
+            ],
+            "rows": 954,
+            "accuracy": 0.7190775681341719,
+            "mean_confidence": 0.7044709014206071
+          },
+          {
+            "range": [
+              0.8,
+              1
+            ],
+            "rows": 693,
+            "accuracy": 0.9163059163059163,
+            "mean_confidence": 0.869322268214465
+          }
+        ]
+      },
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "catboost",
+            "params": {
+              "iterations": 1000,
+              "depth": 5,
+              "learning_rate": 0.03,
+              "l2_leaf_reg": 10.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "categorical",
+              "frequency": true,
+              "interactions": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  12
+                ]
+              ]
+            },
+            "id": "cf5611bf643f"
+          },
+          {
+            "family": "random_forest",
+            "params": {
+              "n_estimators": 600,
+              "min_samples_leaf": 3,
+              "max_features": 0.6,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "mixed",
+              "frequency": true,
+              "interactions": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  12
+                ]
+              ]
+            },
+            "id": "8e2b25f11fcb"
+          }
+        ],
+        "weights": [
+          2.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "47a9c71ab710"
+      },
+      "seconds": 54.276542726904154,
+      "worker_wall_seconds": 55.70401229895651,
+      "trial": "trial_07",
+      "hypothesis": "Test whether validation error complementarity improves measured voting accuracy",
+      "reason": "Reserved ensemble trial: validation error complementarity",
+      "comparison": {
+        "accuracy_gain": 0.00886699507389166,
+        "fixed_errors": 47,
+        "new_errors": 29,
+        "prediction_disagreement": 0.0374384236453202,
+        "note": "Descriptive comparison on reused validation; not an independent significance test."
+      }
+    }
+  ],
+  "confirmations": [
+    {
+      "status": "ok",
+      "cv_mean": 0.7467065714251246,
+      "cv_std": 0.018680480817875978,
+      "fold_scores": [
+        0.7380864425563354,
+        0.7293900184842883,
+        0.7726432532347505
+      ],
+      "method": "stratified_group_kfold_exact_feature_rows",
+      "training_rows_only": true,
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "catboost",
+            "params": {
+              "iterations": 1000,
+              "depth": 5,
+              "learning_rate": 0.03,
+              "l2_leaf_reg": 10.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "categorical",
+              "frequency": true,
+              "interactions": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  12
+                ]
+              ]
+            },
+            "id": "cf5611bf643f"
+          },
+          {
+            "family": "random_forest",
+            "params": {
+              "n_estimators": 600,
+              "min_samples_leaf": 3,
+              "max_features": 0.6,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "mixed",
+              "frequency": true,
+              "interactions": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  12
+                ]
+              ]
+            },
+            "id": "8e2b25f11fcb"
+          }
+        ],
+        "weights": [
+          2.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "47a9c71ab710"
+      },
+      "seconds": 95.07916567102075,
+      "worker_wall_seconds": 96.64696864783764,
+      "validation_accuracy": 0.7591133004926108,
+      "trial": "trial_07",
+      "selection_score": 0.7560116182257393
+    },
+    {
+      "status": "ok",
+      "cv_mean": 0.7384532604249815,
+      "cv_std": 0.01949570923270374,
+      "fold_scores": [
+        0.7258958256372368,
+        0.7234750462107209,
+        0.765988909426987
+      ],
+      "method": "stratified_group_kfold_exact_feature_rows",
+      "training_rows_only": true,
+      "candidate": {
+        "family": "ensemble",
+        "members": [
+          {
+            "family": "catboost",
+            "params": {
+              "iterations": 1000,
+              "depth": 5,
+              "learning_rate": 0.03,
+              "l2_leaf_reg": 10.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "categorical",
+              "frequency": true,
+              "interactions": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  12
+                ]
+              ]
+            },
+            "id": "cf5611bf643f"
+          },
+          {
+            "family": "catboost",
+            "params": {
+              "iterations": 800,
+              "depth": 6,
+              "learning_rate": 0.05,
+              "l2_leaf_reg": 5.0,
+              "class_weight": "none"
+            },
+            "features": {
+              "numeric_mode": "mixed",
+              "frequency": false,
+              "interactions": []
+            },
+            "id": "e99142c3d2dd"
+          }
+        ],
+        "weights": [
+          2.0,
+          1.0
+        ],
+        "voting": "soft",
+        "id": "42f00d12ab57"
+      },
+      "seconds": 48.54903038032353,
+      "worker_wall_seconds": 49.97207683138549,
+      "validation_accuracy": 0.7502463054187192,
+      "trial": "trial_06",
+      "selection_score": 0.7472980441702847
+    }
+  ],
+  "pending": null,
+  "elapsed_seconds": 573.9753206949681,
+  "fingerprint": {
+    "source": {
+      "superagent/__init__.py": "41e2ce27d1dff707544fd8d7f8c513221139fd436cde1e880ffefdf94bfaf266",
+      "superagent/__main__.py": "982976b5921afbc741885fea6bf3377366cd60bec745f35f456b973dc67f08cd",
+      "superagent/accounting.py": "1d9b413c75803d6c85691a36880fe44e062f5dfa09d4f63a382d50462e491597",
+      "superagent/advanced_models.py": "dbb871004d8eb27cee0ffc1daa6110072e511960a3e42347598c4fde3e9e1cb5",
+      "superagent/audit.py": "0648dd4c384b60db5610866d98b613d61872bd5ab94ea88a2175624b724b79de",
+      "superagent/data.py": "11b9a435a5b62fae8ec890a8fa025928a84a6ff4e59a5208471718a4a33fc58c",
+      "superagent/diagnostics.py": "fe0d422dc1cd554ccee9a33f0a4cfa4d986a18db785fc2e17c5929b27e88a139",
+      "superagent/models.py": "49ad6a7b935ea75349bae9556551ca67272a054f6c9b5dcb49c55abca309c14e",
+      "superagent/planner.py": "db49ab7124aa69c93a88ec172ff0b7986c5007e592f1f6d5f8743dbc7c990aae",
+      "superagent/reporting.py": "b6b4c9f8bf34d26218c3b9b5600279930dfb5ad01f073652772947593feda440",
+      "superagent/research.py": "bc7bafaa9ecea67fed0bffb012f325d0bae8f88f40ebdd03d51c9493698c051e",
+      "superagent/research_worker.py": "332d302a2db215890de08026217ede23039240418b4bc871d2c9d80581beff93",
+      "superagent/runner.py": "099c8683c97501d26f93e6520ec832bd95b8c96d01b8663b08bbc629a6d34c18",
+      "superagent/specs.py": "97c213721e0ee0b81f103f7714d8053b6ec04eddaf5cb2cd6b2842330f9f974a",
+      "superagent/verification.py": "b23cc56abe17b1e56f3ac3aa66f4d2a755b403a7ec75df7121661914caea4a39",
+      "requirements.txt": "40f9c2cea9770585e457d86aead7487c550f60990d99138a90348a1526356adb"
+    },
+    "inputs": {
+      "train": [
+        "abd27e72fd8df1e5ddbe8843a7139d6d5190414acb1a861e886df91394c88ff7",
+        "d5979f4acf17fef499e0380d7bea415f254690bad469320e47b5d4edcf76c503"
+      ],
+      "val": [
+        "55a78d33a2ae4e4adb62ff4129cb2702a71fffb68b20541a2f89fd8e1ead4c55",
+        "f700e343250fae2f441adf84ae2c7aef85e25be05ba2019c184e718347b9178a"
+      ]
+    },
+    "task": "6103375b53354b6fa069e7f7d5d53f089c37cc7280beca72da157d185e402d57"
+  },
+  "settings": {
+    "command": "research",
+    "task": "/home/bld/data/data4/admin/grp/python/FinalProject/configs/coupons.json",
+    "output": "runs/final_coupons_v100",
+    "planner": "llm",
+    "provider": "/home/bld/data/data4/admin/grp/python/FinalProject/configs/provider.research.json",
+    "max_trials": 8,
+    "trial_seconds": 300,
+    "time_budget": 1800,
+    "threads": 4,
+    "seed": 3102,
+    "confirm_top": 2,
+    "cv_folds": 3
+  },
+  "planner_halted": false,
+  "provider_hash": "03e1626d0285fa5d47e61aac3940100a2876b2985aa0d0406f4d69577bd1c0f5",
+  "selected": {
+    "status": "ok",
+    "cv_mean": 0.7467065714251246,
+    "cv_std": 0.018680480817875978,
+    "fold_scores": [
+      0.7380864425563354,
+      0.7293900184842883,
+      0.7726432532347505
+    ],
+    "method": "stratified_group_kfold_exact_feature_rows",
+    "training_rows_only": true,
+    "candidate": {
+      "family": "ensemble",
+      "members": [
+        {
+          "family": "catboost",
+          "params": {
+            "iterations": 1000,
+            "depth": 5,
+            "learning_rate": 0.03,
+            "l2_leaf_reg": 10.0,
+            "class_weight": "none"
+          },
+          "features": {
+            "numeric_mode": "categorical",
+            "frequency": true,
+            "interactions": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                12
+              ],
+              [
+                2,
+                12
+              ]
+            ]
+          },
+          "id": "cf5611bf643f"
+        },
+        {
+          "family": "random_forest",
+          "params": {
+            "n_estimators": 600,
+            "min_samples_leaf": 3,
+            "max_features": 0.6,
+            "class_weight": "none"
+          },
+          "features": {
+            "numeric_mode": "mixed",
+            "frequency": true,
+            "interactions": [
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                12
+              ],
+              [
+                2,
+                12
+              ]
+            ]
+          },
+          "id": "8e2b25f11fcb"
+        }
+      ],
+      "weights": [
+        2.0,
+        1.0
+      ],
+      "voting": "soft",
+      "id": "47a9c71ab710"
+    },
+    "seconds": 95.07916567102075,
+    "worker_wall_seconds": 96.64696864783764,
+    "validation_accuracy": 0.7591133004926108,
+    "trial": "trial_07",
+    "selection_score": 0.7560116182257393
+  }
+}

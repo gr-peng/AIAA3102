@@ -1,0 +1,4 @@
+request_time_shanghai,run,local_call_id,state,original_upper_bound_rmb
+2026-11-06T23:11:32.361074+08:00,llm_coupons_v1,a3f9766d-04c6-47ad-887d-9d333e0b0a03,reserved,2.105344
+2026-11-06T23:11:36.895764+08:00,llm_headlines_v1,a9d34aa6-764e-44ba-8f74-91b182326e3e,reserved,2.105344
+2026-11-06T23:55:01.413218+08:00,research_headlines_v3,74b7743a-808a-4c35-aa78-3802427c4f4c,reserved,2.12992

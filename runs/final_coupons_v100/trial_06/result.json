@@ -1,0 +1,199 @@
+{
+  "status": "ok",
+  "train_accuracy": 0.8224713564124677,
+  "validation_accuracy": 0.7502463054187192,
+  "diagnostics": {
+    "accuracy": 0.7502463054187192,
+    "accuracy_interval_95": [
+      0.7309548082522446,
+      0.7685924524587173
+    ],
+    "confusion_matrix": [
+      [
+        550,
+        326
+      ],
+      [
+        181,
+        973
+      ]
+    ],
+    "class_report": {
+      "0": {
+        "precision": 0.7523939808481532,
+        "recall": 0.6278538812785388,
+        "f1-score": 0.6845052893590542,
+        "support": 876.0
+      },
+      "1": {
+        "precision": 0.7490377213240954,
+        "recall": 0.8431542461005199,
+        "f1-score": 0.7933143090093763,
+        "support": 1154.0
+      },
+      "accuracy": 0.7502463054187192,
+      "macro avg": {
+        "precision": 0.7507158510861243,
+        "recall": 0.7355040636895294,
+        "f1-score": 0.7389097991842153,
+        "support": 2030.0
+      },
+      "weighted avg": {
+        "precision": 0.7504860382418661,
+        "recall": 0.7502463054187192,
+        "f1-score": 0.7463602690026363,
+        "support": 2030.0
+      }
+    },
+    "error_count": 507,
+    "slices": [
+      {
+        "feature": "column_9",
+        "group": "a9f71bc2",
+        "rows": 65,
+        "accuracy": 0.6615384615384615
+      },
+      {
+        "feature": "column_12",
+        "group": "60dc29ed",
+        "rows": 300,
+        "accuracy": 0.69
+      },
+      {
+        "feature": "column_2",
+        "group": "4cfd9f43",
+        "rows": 241,
+        "accuracy": 0.6929460580912863
+      },
+      {
+        "feature": "column_10",
+        "group": "55e35f43",
+        "rows": 277,
+        "accuracy": 0.6967509025270758
+      },
+      {
+        "feature": "column_13",
+        "group": "a525a3a0",
+        "rows": 298,
+        "accuracy": 0.7114093959731543
+      },
+      {
+        "feature": "column_1",
+        "group": "bea6de2e",
+        "rows": 316,
+        "accuracy": 0.7120253164556962
+      },
+      {
+        "feature": "column_10",
+        "group": "ce42ba1a",
+        "rows": 269,
+        "accuracy": 0.7137546468401487
+      },
+      {
+        "feature": "column_5",
+        "group": "3d914f93",
+        "rows": 181,
+        "accuracy": 0.7182320441988951
+      },
+      {
+        "feature": "column_11",
+        "group": "a525a3a0",
+        "rows": 567,
+        "accuracy": 0.7213403880070547
+      },
+      {
+        "feature": "column_5",
+        "group": "76a50887",
+        "rows": 184,
+        "accuracy": 0.7228260869565217
+      }
+    ],
+    "train_validation_gap": 0.07222505099374854,
+    "confidence_bins": [
+      {
+        "range": [
+          0,
+          0.6
+        ],
+        "rows": 365,
+        "accuracy": 0.5342465753424658,
+        "mean_confidence": 0.5504796836653975
+      },
+      {
+        "range": [
+          0.6,
+          0.8
+        ],
+        "rows": 914,
+        "accuracy": 0.7166301969365426,
+        "mean_confidence": 0.7026216792194298
+      },
+      {
+        "range": [
+          0.8,
+          1
+        ],
+        "rows": 751,
+        "accuracy": 0.8961384820239681,
+        "mean_confidence": 0.8740022165931557
+      }
+    ]
+  },
+  "candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "catboost",
+        "params": {
+          "iterations": 1000,
+          "depth": 5,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "categorical",
+          "frequency": true,
+          "interactions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        },
+        "id": "cf5611bf643f"
+      },
+      {
+        "family": "catboost",
+        "params": {
+          "iterations": 800,
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 5.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": false,
+          "interactions": []
+        },
+        "id": "e99142c3d2dd"
+      }
+    ],
+    "weights": [
+      2.0,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "42f00d12ab57"
+  },
+  "seconds": 20.420404631644487
+}

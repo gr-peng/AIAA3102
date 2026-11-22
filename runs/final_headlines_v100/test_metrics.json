@@ -1,0 +1,17 @@
+{
+  "accuracy": 0.7017326732673267,
+  "balanced_accuracy": 0.7019803296169994,
+  "confusion_matrix": [
+    [
+      1129,
+      514
+    ],
+    [
+      450,
+      1139
+    ]
+  ],
+  "test_hashes": [
+    "d3a4e3977803861d60127b919babc77e07aa6fe3ffb06020c57f7ab1828ac300"
+  ]
+}

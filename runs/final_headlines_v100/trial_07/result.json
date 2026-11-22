@@ -1,0 +1,180 @@
+{
+  "status": "ok",
+  "train_accuracy": 0.8764004336826888,
+  "validation_accuracy": 0.6925531914893617,
+  "diagnostics": {
+    "accuracy": 0.6925531914893617,
+    "accuracy_interval_95": [
+      0.6623203733783471,
+      0.7212185594256317
+    ],
+    "confusion_matrix": [
+      [
+        314,
+        145
+      ],
+      [
+        144,
+        337
+      ]
+    ],
+    "class_report": {
+      "0": {
+        "precision": 0.6855895196506551,
+        "recall": 0.6840958605664488,
+        "f1-score": 0.6848418756815703,
+        "support": 459.0
+      },
+      "1": {
+        "precision": 0.6991701244813278,
+        "recall": 0.7006237006237006,
+        "f1-score": 0.6998961578400831,
+        "support": 481.0
+      },
+      "accuracy": 0.6925531914893617,
+      "macro avg": {
+        "precision": 0.6923798220659914,
+        "recall": 0.6923597805950747,
+        "f1-score": 0.6923690167608267,
+        "support": 940.0
+      },
+      "weighted avg": {
+        "precision": 0.6925387440374142,
+        "recall": 0.6925531914893617,
+        "f1-score": 0.6925451838924689,
+        "support": 940.0
+      }
+    },
+    "error_count": 289,
+    "slices": [
+      {
+        "feature": "length_difference",
+        "group": "6b86b273",
+        "rows": 244,
+        "accuracy": 0.6516393442622951
+      },
+      {
+        "feature": "total_text_length",
+        "group": "d4735e3a",
+        "rows": 229,
+        "accuracy": 0.6768558951965066
+      },
+      {
+        "feature": "length_difference",
+        "group": "5feceb66",
+        "rows": 242,
+        "accuracy": 0.6818181818181818
+      },
+      {
+        "feature": "total_text_length",
+        "group": "6b86b273",
+        "rows": 247,
+        "accuracy": 0.6842105263157895
+      },
+      {
+        "feature": "total_text_length",
+        "group": "4e074085",
+        "rows": 225,
+        "accuracy": 0.6888888888888889
+      },
+      {
+        "feature": "length_difference",
+        "group": "d4735e3a",
+        "rows": 225,
+        "accuracy": 0.7111111111111111
+      },
+      {
+        "feature": "total_text_length",
+        "group": "5feceb66",
+        "rows": 239,
+        "accuracy": 0.7196652719665272
+      },
+      {
+        "feature": "length_difference",
+        "group": "4e074085",
+        "rows": 229,
+        "accuracy": 0.7292576419213974
+      }
+    ],
+    "train_validation_gap": 0.18384724219332715,
+    "confidence_bins": [
+      {
+        "range": [
+          0,
+          0.6
+        ],
+        "rows": 322,
+        "accuracy": 0.5683229813664596,
+        "mean_confidence": 0.5486209979062824
+      },
+      {
+        "range": [
+          0.6,
+          0.8
+        ],
+        "rows": 495,
+        "accuracy": 0.7292929292929293,
+        "mean_confidence": 0.6902812913738796
+      },
+      {
+        "range": [
+          0.8,
+          1
+        ],
+        "rows": 123,
+        "accuracy": 0.8699186991869918,
+        "mean_confidence": 0.8400771076944549
+      }
+    ]
+  },
+  "candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "svm",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "2f48f63574d3"
+      },
+      {
+        "family": "logistic",
+        "params": {
+          "C": 0.1,
+          "class_weight": "none"
+        },
+        "features": {
+          "min_df": 2,
+          "max_features": 60000,
+          "word_ngram": 2,
+          "char_min": 3,
+          "char_max": 5,
+          "style_weight": 0.1,
+          "char_weight": 1.0,
+          "vectorizer": "both",
+          "nb_weight": false
+        },
+        "id": "fd0a5e981c83"
+      }
+    ],
+    "weights": [
+      2.0,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "e67231c7d0c5"
+  },
+  "seconds": 33.404079269617796
+}

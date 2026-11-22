@@ -1,0 +1,12 @@
+{
+  "format": "csv",
+  "modality": "auto",
+  "metric": "accuracy",
+  "features": ["feature_a", "feature_b"],
+  "target": "label",
+  "splits": {
+    "train": {"file": "../data/new_task/train.csv"},
+    "val": {"file": "../data/new_task/val.csv"},
+    "test": {"file": "../data/new_task/test.csv"}
+  }
+}

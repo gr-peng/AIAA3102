@@ -1,0 +1,198 @@
+{
+  "status": "ok",
+  "train_accuracy": 0.8872736232598251,
+  "validation_accuracy": 0.7482758620689656,
+  "diagnostics": {
+    "accuracy": 0.7482758620689656,
+    "accuracy_interval_95": [
+      0.7289389469654453,
+      0.7666748707477928
+    ],
+    "confusion_matrix": [
+      [
+        547,
+        329
+      ],
+      [
+        182,
+        972
+      ]
+    ],
+    "class_report": {
+      "0": {
+        "precision": 0.7503429355281207,
+        "recall": 0.6244292237442922,
+        "f1-score": 0.6816199376947041,
+        "support": 876.0
+      },
+      "1": {
+        "precision": 0.7471176018447349,
+        "recall": 0.8422876949740035,
+        "f1-score": 0.7918533604887984,
+        "support": 1154.0
+      },
+      "accuracy": 0.7482758620689656,
+      "macro avg": {
+        "precision": 0.7487302686864278,
+        "recall": 0.7333584593591478,
+        "f1-score": 0.7367366490917513,
+        "support": 2030.0
+      },
+      "weighted avg": {
+        "precision": 0.7485094207150038,
+        "recall": 0.7482758620689656,
+        "f1-score": 0.7442846519333173,
+        "support": 2030.0
+      }
+    },
+    "error_count": 511,
+    "slices": [
+      {
+        "feature": "column_9",
+        "group": "a9f71bc2",
+        "rows": 65,
+        "accuracy": 0.6615384615384615
+      },
+      {
+        "feature": "column_2",
+        "group": "4cfd9f43",
+        "rows": 241,
+        "accuracy": 0.6846473029045643
+      },
+      {
+        "feature": "column_5",
+        "group": "76a50887",
+        "rows": 184,
+        "accuracy": 0.6902173913043478
+      },
+      {
+        "feature": "column_13",
+        "group": "a525a3a0",
+        "rows": 298,
+        "accuracy": 0.6912751677852349
+      },
+      {
+        "feature": "column_10",
+        "group": "ce42ba1a",
+        "rows": 269,
+        "accuracy": 0.6951672862453532
+      },
+      {
+        "feature": "column_12",
+        "group": "60dc29ed",
+        "rows": 300,
+        "accuracy": 0.7
+      },
+      {
+        "feature": "column_5",
+        "group": "3d914f93",
+        "rows": 181,
+        "accuracy": 0.7071823204419889
+      },
+      {
+        "feature": "column_10",
+        "group": "8bec70ad",
+        "rows": 124,
+        "accuracy": 0.7096774193548387
+      },
+      {
+        "feature": "column_11",
+        "group": "a525a3a0",
+        "rows": 567,
+        "accuracy": 0.7125220458553791
+      },
+      {
+        "feature": "column_8",
+        "group": "e7650ae9",
+        "rows": 712,
+        "accuracy": 0.7176966292134831
+      }
+    ],
+    "train_validation_gap": 0.1389977611908595,
+    "confidence_bins": [
+      {
+        "range": [
+          0,
+          0.6
+        ],
+        "rows": 399,
+        "accuracy": 0.5112781954887218,
+        "mean_confidence": 0.550680991830367
+      },
+      {
+        "range": [
+          0.6,
+          0.8
+        ],
+        "rows": 959,
+        "accuracy": 0.7309697601668405,
+        "mean_confidence": 0.7064975648091545
+      },
+      {
+        "range": [
+          0.8,
+          1
+        ],
+        "rows": 672,
+        "accuracy": 0.9136904761904762,
+        "mean_confidence": 0.8747330131953225
+      }
+    ]
+  },
+  "candidate": {
+    "family": "ensemble",
+    "members": [
+      {
+        "family": "catboost",
+        "params": {
+          "iterations": 800,
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 5.0,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": false,
+          "interactions": []
+        },
+        "id": "e99142c3d2dd"
+      },
+      {
+        "family": "random_forest",
+        "params": {
+          "n_estimators": 600,
+          "min_samples_leaf": 3,
+          "max_features": 0.6,
+          "class_weight": "none"
+        },
+        "features": {
+          "numeric_mode": "mixed",
+          "frequency": true,
+          "interactions": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ]
+        },
+        "id": "8e2b25f11fcb"
+      }
+    ],
+    "weights": [
+      1.0,
+      1.0
+    ],
+    "voting": "soft",
+    "id": "498946ea5403"
+  },
+  "seconds": 49.46432526782155
+}

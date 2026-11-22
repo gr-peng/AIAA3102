@@ -1,0 +1,251 @@
+{
+  "modality": "tabular",
+  "shape": [
+    8117,
+    21
+  ],
+  "class_counts": {
+    "0": 3503,
+    "1": 4614
+  },
+  "majority_accuracy": 0.5684366145127511,
+  "missing_fraction": 0.002921557929565814,
+  "objective": "maximize validation accuracy",
+  "pair_semantics": null,
+  "validation_rows": 2030,
+  "training_duplicate_fraction": 0.019218923247505182,
+  "validation_overlap_fraction": 0.03645320197044335,
+  "validation_class_counts": {
+    "0": 876,
+    "1": 1154
+  },
+  "columns": [
+    {
+      "index": 0,
+      "missing_fraction": 0.0,
+      "unique_values": 3,
+      "numeric_fraction": 1.0,
+      "numeric_quantiles": [
+        30.0,
+        55.0,
+        80.0,
+        80.0,
+        80.0
+      ],
+      "largest_category_fraction": 0.5105334483183442,
+      "training_mutual_information": 0.00247664355064231
+    },
+    {
+      "index": 1,
+      "missing_fraction": 0.0,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.2555131206110632,
+      "training_mutual_information": 0.007349827992756713
+    },
+    {
+      "index": 2,
+      "missing_fraction": 0.0,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.30910434889737587,
+      "training_mutual_information": 0.03514286134858634
+    },
+    {
+      "index": 3,
+      "missing_fraction": 0.0,
+      "unique_values": 2,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.5626462978933103,
+      "training_mutual_information": 0.00869403793479967
+    },
+    {
+      "index": 4,
+      "missing_fraction": 0.0,
+      "unique_values": 2,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.5139829986448196,
+      "training_mutual_information": 0.0012027555672166623
+    },
+    {
+      "index": 5,
+      "missing_fraction": 0.0,
+      "unique_values": 8,
+      "numeric_fraction": 0.8140938770481705,
+      "numeric_quantiles": [
+        21.0,
+        21.0,
+        26.0,
+        36.0,
+        46.0
+      ],
+      "largest_category_fraction": 0.20648022668473573,
+      "training_mutual_information": 0.0030194951570289633
+    },
+    {
+      "index": 6,
+      "missing_fraction": 0.0,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.4075397314278674,
+      "training_mutual_information": 0.0017948852735509384
+    },
+    {
+      "index": 7,
+      "missing_fraction": 0.0,
+      "unique_values": 2,
+      "numeric_fraction": 1.0,
+      "numeric_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "largest_category_fraction": 0.5784156708143403,
+      "training_mutual_information": 0.0
+    },
+    {
+      "index": 8,
+      "missing_fraction": 0.0,
+      "unique_values": 6,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.34495503264752986,
+      "training_mutual_information": 0.0017097215544687495
+    },
+    {
+      "index": 9,
+      "missing_fraction": 0.0,
+      "unique_values": 25,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.14870025871627449,
+      "training_mutual_information": 0.006092043593841218
+    },
+    {
+      "index": 10,
+      "missing_fraction": 0.0,
+      "unique_values": 9,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.15941850437353702,
+      "training_mutual_information": 0.0015960686766893217
+    },
+    {
+      "index": 11,
+      "missing_fraction": 0.008623875816188247,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.41185166933596157,
+      "training_mutual_information": 0.003244805225270691
+    },
+    {
+      "index": 12,
+      "missing_fraction": 0.01564617469508439,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.26968091659480103,
+      "training_mutual_information": 0.010124439098482312
+    },
+    {
+      "index": 13,
+      "missing_fraction": 0.01121103856104472,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.37242823703338673,
+      "training_mutual_information": 0.0019288838809785047
+    },
+    {
+      "index": 14,
+      "missing_fraction": 0.010841443883208082,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.42589626709375383,
+      "training_mutual_information": 0.0013810668537333516
+    },
+    {
+      "index": 15,
+      "missing_fraction": 0.015030183565356658,
+      "unique_values": 5,
+      "numeric_fraction": 0.0,
+      "largest_category_fraction": 0.4826906492546507,
+      "training_mutual_information": 0.0032866616260939056
+    },
+    {
+      "index": 16,
+      "missing_fraction": 0.0,
+      "unique_values": 1,
+      "numeric_fraction": 1.0,
+      "numeric_quantiles": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "largest_category_fraction": 1.0,
+      "training_mutual_information": 0.0
+    },
+    {
+      "index": 17,
+      "missing_fraction": 0.0,
+      "unique_values": 2,
+      "numeric_fraction": 1.0,
+      "numeric_quantiles": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "largest_category_fraction": 0.5658494517678946,
+      "training_mutual_information": 0.0
+    },
+    {
+      "index": 18,
+      "missing_fraction": 0.0,
+      "unique_values": 2,
+      "numeric_fraction": 1.0,
+      "numeric_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "largest_category_fraction": 0.8801281261549834,
+      "training_mutual_information": 0.0
+    },
+    {
+      "index": 19,
+      "missing_fraction": 0.0,
+      "unique_values": 2,
+      "numeric_fraction": 1.0,
+      "numeric_quantiles": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "largest_category_fraction": 0.7872366637920414,
+      "training_mutual_information": 0.0
+    },
+    {
+      "index": 20,
+      "missing_fraction": 0.0,
+      "unique_values": 2,
+      "numeric_fraction": 1.0,
+      "numeric_quantiles": [
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "largest_category_fraction": 0.7872366637920414,
+      "training_mutual_information": 0.0
+    }
+  ],
+  "warnings": [
+    "Exact feature rows overlap train/validation; apparent generalization may be optimistic. Splits remain as assigned."
+  ]
+}

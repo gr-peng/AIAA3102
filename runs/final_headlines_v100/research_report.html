@@ -1,0 +1,1410 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SuperAgent research evidence</title><style>
+body{margin:0;background:#f5f5f0;color:#202b2a;font:16px/1.6 system-ui,sans-serif}main{max-width:1050px;margin:50px auto;padding:0 28px}h1{font-size:42px;line-height:1.1;max-width:700px}.eyebrow{font-size:12px;letter-spacing:.1em;color:#176b5b}.metrics{display:flex;gap:40px;flex-wrap:wrap;margin:32px 0}.metrics strong{display:block;font-size:30px}.metrics span{color:#5c6765;font-size:13px}svg{max-width:780px;width:100%;background:white;border:1px solid #deded7}table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}th,td{padding:10px;text-align:left;border-bottom:1px solid #ddd}details{margin:12px 0;padding:16px;background:white;border:1px solid #ddd}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.notice{padding:18px;border-left:3px solid #ad8437;background:#fff8e9}a{color:#176b5b}
+</style><main><p class=eyebrow>GENERAL ALGORITHM SUPERAGENT · RESEARCH RUN</p><h1>Experiments, decisions, evidence.</h1><p>Validation experiments · llm planner · 8 experiments</p><div class=metrics><div><strong>70.11%</strong><span>Selected validation accuracy</span></div><div><strong>¥0.085506</strong><span>This run, confirmed standard cost</span></div><div><strong>5</strong><span>Audited model calls</span></div></div><p class=notice>Final designated-test accuracy: 70.1733%. See test_metrics.json and test_predictions.csv. Historical unconfirmed budget reservation: ¥4.235264. Selection used training-fold confirmation where successful; adaptive validation can still overfit.</p><h2>Validation trajectory</h2><svg role="img" aria-label="Validation accuracy by experiment, scale zero to one" viewBox="0 0 780 280"><path d="M50 45V240H740" stroke="#98a2b3" fill="none"/><text x="10" y="55">1.0</text><text x="10" y="242">0.0</text><text x="330" y="270">Experiment index</text><polyline points="50.0,142.8 147.1,108.2 244.3,111.4 341.4,108.0 438.6,108.4 535.7,106.8 632.9,106.8 730.0,108.4" fill="none" stroke="#176b5b" stroke-width="3"/></svg><h2>Experiment ledger</h2><table><thead><tr><th>Trial</th><th>Family</th><th>Status</th><th>Train</th><th>Validation</th><th>Seconds</th></tr></thead><tbody><tr><td>0</td><td>dummy</td><td>ok</td><td>0.5030</td><td>0.5117</td><td>0.0</td></tr><tr><td>1</td><td>logistic</td><td>ok</td><td>0.9351</td><td>0.6936</td><td>8.9</td></tr><tr><td>2</td><td>logistic</td><td>ok</td><td>0.7905</td><td>0.6766</td><td>8.6</td></tr><tr><td>3</td><td>svm</td><td>ok</td><td>0.9366</td><td>0.6947</td><td>8.5</td></tr><tr><td>4</td><td>ensemble</td><td>ok</td><td>0.8711</td><td>0.6926</td><td>31.6</td></tr><tr><td>5</td><td>ensemble</td><td>ok</td><td>0.9163</td><td>0.7011</td><td>33.2</td></tr><tr><td>6</td><td>ensemble</td><td>ok</td><td>0.9093</td><td>0.7011</td><td>33.9</td></tr><tr><td>7</td><td>ensemble</td><td>ok</td><td>0.8764</td><td>0.6926</td><td>33.4</td></tr></tbody></table><h2>Hypotheses and diagnostics</h2><details><summary>Trial 0 · dummy</summary><p>Measure majority reference accuracy</p><p>Mandatory reference baseline</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;dummy&quot;,
+    &quot;params&quot;: {
+      &quot;class_weight&quot;: &quot;none&quot;
+    },
+    &quot;features&quot;: {
+      &quot;min_df&quot;: 2,
+      &quot;max_features&quot;: 60000,
+      &quot;word_ngram&quot;: 2,
+      &quot;char_min&quot;: 3,
+      &quot;char_max&quot;: 5,
+      &quot;style_weight&quot;: 0.1,
+      &quot;char_weight&quot;: 1.0,
+      &quot;vectorizer&quot;: &quot;both&quot;,
+      &quot;nb_weight&quot;: false
+    },
+    &quot;id&quot;: &quot;d5f66c485cec&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.5117021276595745,
+    &quot;accuracy_interval_95&quot;: [
+      0.4797642404886766,
+      0.5435447554275872
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        0,
+        459
+      ],
+      [
+        0,
+        481
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.0,
+        &quot;recall&quot;: 0.0,
+        &quot;f1-score&quot;: 0.0,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.5117021276595745,
+        &quot;recall&quot;: 1.0,
+        &quot;f1-score&quot;: 0.6769880365939479,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.5117021276595745,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.25585106382978723,
+        &quot;recall&quot;: 0.5,
+        &quot;f1-score&quot;: 0.33849401829697395,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.26183906745133545,
+        &quot;recall&quot;: 0.5117021276595745,
+        &quot;f1-score&quot;: 0.346416218725201,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 459,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.47520661157024796
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.4959016393442623
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.5021834061135371
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.5022222222222222
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.5101214574898786
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.5111111111111111
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.5230125523012552
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.5764192139737991
+      }
+    ],
+    &quot;train_validation_gap&quot;: -0.008750676027241,
+    &quot;confidence_bins&quot;: [
+      {
+        &quot;range&quot;: [
+          0.8,
+          1
+        ],
+        &quot;rows&quot;: 940,
+        &quot;accuracy&quot;: 0.5117021276595745,
+        &quot;mean_confidence&quot;: 1.0
+      }
+    ]
+  }
+}</pre></details><details><summary>Trial 1 · logistic</summary><p>A logistic regression on word(1-2)+char(3-5) TF-IDF features captures lexical/preference signal and will substantially beat the 0.512 majority baseline.</p><p>Only the dummy majority baseline exists (0.512 val acc, train-val gap 0), so a real TF-IDF linear baseline is needed to establish signal before tuning or ensembling.</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;logistic&quot;,
+    &quot;params&quot;: {
+      &quot;C&quot;: 1.0,
+      &quot;class_weight&quot;: &quot;none&quot;
+    },
+    &quot;features&quot;: {
+      &quot;min_df&quot;: 2,
+      &quot;max_features&quot;: 60000,
+      &quot;word_ngram&quot;: 2,
+      &quot;char_min&quot;: 3,
+      &quot;char_max&quot;: 5,
+      &quot;style_weight&quot;: 0.1,
+      &quot;char_weight&quot;: 1.0,
+      &quot;vectorizer&quot;: &quot;both&quot;,
+      &quot;nb_weight&quot;: false
+    },
+    &quot;id&quot;: &quot;c206297dbb29&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.6936170212765957,
+    &quot;accuracy_interval_95&quot;: [
+      0.6634081610074571,
+      0.7222497714252731
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        315,
+        144
+      ],
+      [
+        144,
+        337
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.6862745098039216,
+        &quot;recall&quot;: 0.6862745098039216,
+        &quot;f1-score&quot;: 0.6862745098039216,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.7006237006237006,
+        &quot;recall&quot;: 0.7006237006237006,
+        &quot;f1-score&quot;: 0.7006237006237006,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.6936170212765957,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.6934491052138111,
+        &quot;recall&quot;: 0.6934491052138111,
+        &quot;f1-score&quot;: 0.6934491052138111,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.6936170212765957,
+        &quot;recall&quot;: 0.6936170212765957,
+        &quot;f1-score&quot;: 0.6936170212765957,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 288,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.68
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.6842105263157895
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.6844262295081968
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.6844444444444444
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.6859504132231405
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.6899563318777293
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.7196652719665272
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.7205240174672489
+      }
+    ],
+    &quot;train_validation_gap&quot;: 0.2414510428120683,
+    &quot;confidence_bins&quot;: [
+      {
+        &quot;range&quot;: [
+          0,
+          0.6
+        ],
+        &quot;rows&quot;: 260,
+        &quot;accuracy&quot;: 0.5461538461538461,
+        &quot;mean_confidence&quot;: 0.5442113190924013
+      },
+      {
+        &quot;range&quot;: [
+          0.6,
+          0.8
+        ],
+        &quot;rows&quot;: 446,
+        &quot;accuracy&quot;: 0.695067264573991,
+        &quot;mean_confidence&quot;: 0.6966465319163003
+      },
+      {
+        &quot;range&quot;: [
+          0.8,
+          1
+        ],
+        &quot;rows&quot;: 234,
+        &quot;accuracy&quot;: 0.8547008547008547,
+        &quot;mean_confidence&quot;: 0.868719740318398
+      }
+    ]
+  }
+}</pre></details><details><summary>Trial 2 · logistic</summary><p>Lowering logistic C from 1.0 to 0.1 will shrink TF-IDF coefficients, reduce the train-validation gap, and improve or preserve validation accuracy.</p><p>The logistic baseline achieves 0.694 validation accuracy but overfits heavily (0.935 train vs 0.694 validation, gap 0.241), so stronger regularization is the cheapest next test.</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;logistic&quot;,
+    &quot;params&quot;: {
+      &quot;C&quot;: 0.1,
+      &quot;class_weight&quot;: &quot;none&quot;
+    },
+    &quot;features&quot;: {
+      &quot;min_df&quot;: 2,
+      &quot;max_features&quot;: 60000,
+      &quot;word_ngram&quot;: 2,
+      &quot;char_min&quot;: 3,
+      &quot;char_max&quot;: 5,
+      &quot;style_weight&quot;: 0.1,
+      &quot;char_weight&quot;: 1.0,
+      &quot;vectorizer&quot;: &quot;both&quot;,
+      &quot;nb_weight&quot;: false
+    },
+    &quot;id&quot;: &quot;fd0a5e981c83&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.676595744680851,
+    &quot;accuracy_interval_95&quot;: [
+      0.6460252093348996,
+      0.7057287290378104
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        306,
+        153
+      ],
+      [
+        151,
+        330
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.6695842450765864,
+        &quot;recall&quot;: 0.6666666666666666,
+        &quot;f1-score&quot;: 0.6681222707423581,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.6832298136645962,
+        &quot;recall&quot;: 0.6860706860706861,
+        &quot;f1-score&quot;: 0.6846473029045643,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.676595744680851,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.6764070293705913,
+        &quot;recall&quot;: 0.6763686763686764,
+        &quot;f1-score&quot;: 0.6763847868234611,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.6765667115561957,
+        &quot;recall&quot;: 0.676595744680851,
+        &quot;f1-score&quot;: 0.6765781648594019,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 304,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.6477732793522267
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.6506550218340611
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.6516393442622951
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.6611570247933884
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.6755555555555556
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.6888888888888889
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.7074235807860262
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.7322175732217573
+      }
+    ],
+    &quot;train_validation_gap&quot;: 0.11391142313025604,
+    &quot;confidence_bins&quot;: [
+      {
+        &quot;range&quot;: [
+          0,
+          0.6
+        ],
+        &quot;rows&quot;: 537,
+        &quot;accuracy&quot;: 0.5977653631284916,
+        &quot;mean_confidence&quot;: 0.5465341296075038
+      },
+      {
+        &quot;range&quot;: [
+          0.6,
+          0.8
+        ],
+        &quot;rows&quot;: 397,
+        &quot;accuracy&quot;: 0.7783375314861462,
+        &quot;mean_confidence&quot;: 0.6621307558361903
+      },
+      {
+        &quot;range&quot;: [
+          0.8,
+          1
+        ],
+        &quot;rows&quot;: 6,
+        &quot;accuracy&quot;: 1.0,
+        &quot;mean_confidence&quot;: 0.8148771166871068
+      }
+    ]
+  },
+  &quot;comparison&quot;: {
+    &quot;accuracy_gain&quot;: -0.017021276595744705,
+    &quot;fixed_errors&quot;: 48,
+    &quot;new_errors&quot;: 64,
+    &quot;prediction_disagreement&quot;: 0.11914893617021277,
+    &quot;note&quot;: &quot;Descriptive comparison on reused validation; not an independent significance test.&quot;
+  }
+}</pre></details><details><summary>Trial 3 · svm</summary><p>A linear SVM at C=0.1 on the same word+char TF-IDF will match or exceed 0.694 validation accuracy with a smaller generalization gap and provide algorithmic diversity for ensembling.</p><p>Logistic C=1.0 has a large train-validation gap (0.241) while C=0.1 narrows it but loses accuracy, so a differently regularized linear model is worth testing.</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;svm&quot;,
+    &quot;params&quot;: {
+      &quot;C&quot;: 0.1,
+      &quot;class_weight&quot;: &quot;none&quot;
+    },
+    &quot;features&quot;: {
+      &quot;min_df&quot;: 2,
+      &quot;max_features&quot;: 60000,
+      &quot;word_ngram&quot;: 2,
+      &quot;char_min&quot;: 3,
+      &quot;char_max&quot;: 5,
+      &quot;style_weight&quot;: 0.1,
+      &quot;char_weight&quot;: 1.0,
+      &quot;vectorizer&quot;: &quot;both&quot;,
+      &quot;nb_weight&quot;: false
+    },
+    &quot;id&quot;: &quot;2f48f63574d3&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.6946808510638298,
+    &quot;accuracy_interval_95&quot;: [
+      0.6644961319424959,
+      0.7232808001189858
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        312,
+        147
+      ],
+      [
+        140,
+        341
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.6902654867256637,
+        &quot;recall&quot;: 0.6797385620915033,
+        &quot;f1-score&quot;: 0.6849615806805708,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.6987704918032787,
+        &quot;recall&quot;: 0.7089397089397089,
+        &quot;f1-score&quot;: 0.7038183694530443,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.6946808510638298,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.6945179892644712,
+        &quot;recall&quot;: 0.6943391355156061,
+        &quot;f1-score&quot;: 0.6943899750668076,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.6946175159196347,
+        &quot;recall&quot;: 0.6946808510638298,
+        &quot;f1-score&quot;: 0.6946106396162727,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 287,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.68
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.680161943319838
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.6844262295081968
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.6844444444444444
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.6900826446280992
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.6943231441048034
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.7205240174672489
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.7238493723849372
+      }
+    ],
+    &quot;train_validation_gap&quot;: 0.24195328940117444
+  },
+  &quot;comparison&quot;: {
+    &quot;accuracy_gain&quot;: 0.0010638297872340718,
+    &quot;fixed_errors&quot;: 9,
+    &quot;new_errors&quot;: 8,
+    &quot;prediction_disagreement&quot;: 0.018085106382978722,
+    &quot;note&quot;: &quot;Descriptive comparison on reused validation; not an independent significance test.&quot;
+  }
+}</pre></details><details><summary>Trial 4 · ensemble</summary><p>Soft-voting the SVM with higher weight and the lower-C logistic will preserve SVM accuracy while recovering a subset of rows where the logistic is correct and the SVM is wrong.</p><p>The SVM (0.695) and low-C logistic (0.677) disagree on 11.9% of validation rows, and the SVM fixes 66 rows the logistic misses while introducing only 49, so their errors are complementary enough to test a weighted soft vote; the large train-validation gaps also favor combining regularized linear models rather than adding capacity.</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;ensemble&quot;,
+    &quot;members&quot;: [
+      {
+        &quot;family&quot;: &quot;svm&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 0.1,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;2f48f63574d3&quot;
+      },
+      {
+        &quot;family&quot;: &quot;logistic&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 0.1,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;fd0a5e981c83&quot;
+      }
+    ],
+    &quot;weights&quot;: [
+      1.5,
+      1.0
+    ],
+    &quot;voting&quot;: &quot;soft&quot;,
+    &quot;id&quot;: &quot;3b63af40d41e&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.6925531914893617,
+    &quot;accuracy_interval_95&quot;: [
+      0.6623203733783471,
+      0.7212185594256317
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        313,
+        146
+      ],
+      [
+        143,
+        338
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.6864035087719298,
+        &quot;recall&quot;: 0.681917211328976,
+        &quot;f1-score&quot;: 0.6841530054644809,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.6983471074380165,
+        &quot;recall&quot;: 0.7027027027027027,
+        &quot;f1-score&quot;: 0.7005181347150259,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.6925531914893617,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.6923753081049732,
+        &quot;recall&quot;: 0.6923099570158393,
+        &quot;f1-score&quot;: 0.6923355700897533,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.6925150736212785,
+        &quot;recall&quot;: 0.6925531914893617,
+        &quot;f1-score&quot;: 0.6925270769214088,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 289,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.6434426229508197
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.6768558951965066
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.6842105263157895
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.6859504132231405
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.6977777777777778
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.7112970711297071
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.7155555555555555
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.7292576419213974
+      }
+    ],
+    &quot;train_validation_gap&quot;: 0.17854667599648344,
+    &quot;confidence_bins&quot;: [
+      {
+        &quot;range&quot;: [
+          0,
+          0.6
+        ],
+        &quot;rows&quot;: 342,
+        &quot;accuracy&quot;: 0.5701754385964912,
+        &quot;mean_confidence&quot;: 0.5495580920357013
+      },
+      {
+        &quot;range&quot;: [
+          0.6,
+          0.8
+        ],
+        &quot;rows&quot;: 500,
+        &quot;accuracy&quot;: 0.736,
+        &quot;mean_confidence&quot;: 0.6908289892453567
+      },
+      {
+        &quot;range&quot;: [
+          0.8,
+          1
+        ],
+        &quot;rows&quot;: 98,
+        &quot;accuracy&quot;: 0.8979591836734694,
+        &quot;mean_confidence&quot;: 0.8367529737426851
+      }
+    ]
+  },
+  &quot;comparison&quot;: {
+    &quot;accuracy_gain&quot;: -0.0021276595744681437,
+    &quot;fixed_errors&quot;: 27,
+    &quot;new_errors&quot;: 29,
+    &quot;prediction_disagreement&quot;: 0.059574468085106386,
+    &quot;note&quot;: &quot;Descriptive comparison on reused validation; not an independent significance test.&quot;
+  }
+}</pre></details><details><summary>Trial 5 · ensemble</summary><p>Soft-voting the two strongest diverse base models with equal weights will correct a subset of their complementary mistakes and exceed the single-model validation accuracy of 0.695.</p><p>The strongest base models, logistic C=1 (0.6936, train-validation gap 0.241) and SVM C=0.1 (0.6947, gap 0.242), have nearly symmetric complementary errors (9 fixed vs 8 introduced relative to each other), so an equal-weight soft ensemble is the most cost-effective way to test whether their disagreement can be converted into accuracy gain.</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;ensemble&quot;,
+    &quot;members&quot;: [
+      {
+        &quot;family&quot;: &quot;logistic&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 1.0,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;c206297dbb29&quot;
+      },
+      {
+        &quot;family&quot;: &quot;svm&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 0.1,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;2f48f63574d3&quot;
+      }
+    ],
+    &quot;weights&quot;: [
+      1.0,
+      1.0
+    ],
+    &quot;voting&quot;: &quot;soft&quot;,
+    &quot;id&quot;: &quot;d0999b94ea20&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.701063829787234,
+    &quot;accuracy_interval_95&quot;: [
+      0.6710278372273016,
+      0.7294630926066875
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        318,
+        141
+      ],
+      [
+        140,
+        341
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.6943231441048034,
+        &quot;recall&quot;: 0.6928104575163399,
+        &quot;f1-score&quot;: 0.693565976008724,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.7074688796680498,
+        &quot;recall&quot;: 0.7089397089397089,
+        &quot;f1-score&quot;: 0.7082035306334372,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.701063829787234,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.7008960118864267,
+        &quot;recall&quot;: 0.7008750832280244,
+        &quot;f1-score&quot;: 0.7008847533210807,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.7010498449621667,
+        &quot;recall&quot;: 0.701063829787234,
+        &quot;f1-score&quot;: 0.7010560438539231,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 281,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.6721311475409836
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.6855895196506551
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.6923076923076923
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.7022222222222222
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.7022222222222222
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.7024793388429752
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.7238493723849372
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.7292576419213974
+      }
+    ],
+    &quot;train_validation_gap&quot;: 0.21521131778534763,
+    &quot;confidence_bins&quot;: [
+      {
+        &quot;range&quot;: [
+          0,
+          0.6
+        ],
+        &quot;rows&quot;: 262,
+        &quot;accuracy&quot;: 0.5763358778625954,
+        &quot;mean_confidence&quot;: 0.5448794951327992
+      },
+      {
+        &quot;range&quot;: [
+          0.6,
+          0.8
+        ],
+        &quot;rows&quot;: 450,
+        &quot;accuracy&quot;: 0.6955555555555556,
+        &quot;mean_confidence&quot;: 0.6965403587502332
+      },
+      {
+        &quot;range&quot;: [
+          0.8,
+          1
+        ],
+        &quot;rows&quot;: 228,
+        &quot;accuracy&quot;: 0.8552631578947368,
+        &quot;mean_confidence&quot;: 0.8680811520814651
+      }
+    ]
+  },
+  &quot;comparison&quot;: {
+    &quot;accuracy_gain&quot;: 0.006382978723404209,
+    &quot;fixed_errors&quot;: 20,
+    &quot;new_errors&quot;: 14,
+    &quot;prediction_disagreement&quot;: 0.036170212765957444,
+    &quot;note&quot;: &quot;Descriptive comparison on reused validation; not an independent significance test.&quot;
+  }
+}</pre></details><details><summary>Trial 6 · ensemble</summary><p>Test whether feature or family diversity improves measured voting accuracy</p><p>Reserved ensemble trial: feature or family diversity</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;ensemble&quot;,
+    &quot;members&quot;: [
+      {
+        &quot;family&quot;: &quot;svm&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 0.1,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;2f48f63574d3&quot;
+      },
+      {
+        &quot;family&quot;: &quot;logistic&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 1.0,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;c206297dbb29&quot;
+      }
+    ],
+    &quot;weights&quot;: [
+      2.0,
+      1.0
+    ],
+    &quot;voting&quot;: &quot;soft&quot;,
+    &quot;id&quot;: &quot;eb26e5ca92d8&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.701063829787234,
+    &quot;accuracy_interval_95&quot;: [
+      0.6710278372273016,
+      0.7294630926066875
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        319,
+        140
+      ],
+      [
+        141,
+        340
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.6934782608695652,
+        &quot;recall&quot;: 0.6949891067538126,
+        &quot;f1-score&quot;: 0.6942328618063112,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.7083333333333334,
+        &quot;recall&quot;: 0.7068607068607069,
+        &quot;f1-score&quot;: 0.7075962539021852,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.701063829787234,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.7009057971014493,
+        &quot;recall&quot;: 0.7009249068072598,
+        &quot;f1-score&quot;: 0.7009145578542482,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.7010796330558127,
+        &quot;recall&quot;: 0.701063829787234,
+        &quot;f1-score&quot;: 0.7010709379745191,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 281,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.6762295081967213
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.6882591093117408
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.6899563318777293
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.6942148760330579
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.7022222222222222
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.7066666666666667
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.7238493723849372
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.7292576419213974
+      }
+    ],
+    &quot;train_validation_gap&quot;: 0.20822420779859896,
+    &quot;confidence_bins&quot;: [
+      {
+        &quot;range&quot;: [
+          0,
+          0.6
+        ],
+        &quot;rows&quot;: 263,
+        &quot;accuracy&quot;: 0.5817490494296578,
+        &quot;mean_confidence&quot;: 0.5454182690348193
+      },
+      {
+        &quot;range&quot;: [
+          0.6,
+          0.8
+        ],
+        &quot;rows&quot;: 448,
+        &quot;accuracy&quot;: 0.6919642857142857,
+        &quot;mean_confidence&quot;: 0.6959662286227754
+      },
+      {
+        &quot;range&quot;: [
+          0.8,
+          1
+        ],
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.8558951965065502,
+        &quot;mean_confidence&quot;: 0.867272607175561
+      }
+    ]
+  },
+  &quot;comparison&quot;: {
+    &quot;accuracy_gain&quot;: 0.0,
+    &quot;fixed_errors&quot;: 2,
+    &quot;new_errors&quot;: 2,
+    &quot;prediction_disagreement&quot;: 0.00425531914893617,
+    &quot;note&quot;: &quot;Descriptive comparison on reused validation; not an independent significance test.&quot;
+  }
+}</pre></details><details><summary>Trial 7 · ensemble</summary><p>Test whether validation error complementarity improves measured voting accuracy</p><p>Reserved ensemble trial: validation error complementarity</p><pre>{
+  &quot;candidate&quot;: {
+    &quot;family&quot;: &quot;ensemble&quot;,
+    &quot;members&quot;: [
+      {
+        &quot;family&quot;: &quot;svm&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 0.1,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;2f48f63574d3&quot;
+      },
+      {
+        &quot;family&quot;: &quot;logistic&quot;,
+        &quot;params&quot;: {
+          &quot;C&quot;: 0.1,
+          &quot;class_weight&quot;: &quot;none&quot;
+        },
+        &quot;features&quot;: {
+          &quot;min_df&quot;: 2,
+          &quot;max_features&quot;: 60000,
+          &quot;word_ngram&quot;: 2,
+          &quot;char_min&quot;: 3,
+          &quot;char_max&quot;: 5,
+          &quot;style_weight&quot;: 0.1,
+          &quot;char_weight&quot;: 1.0,
+          &quot;vectorizer&quot;: &quot;both&quot;,
+          &quot;nb_weight&quot;: false
+        },
+        &quot;id&quot;: &quot;fd0a5e981c83&quot;
+      }
+    ],
+    &quot;weights&quot;: [
+      2.0,
+      1.0
+    ],
+    &quot;voting&quot;: &quot;soft&quot;,
+    &quot;id&quot;: &quot;e67231c7d0c5&quot;
+  },
+  &quot;diagnostics&quot;: {
+    &quot;accuracy&quot;: 0.6925531914893617,
+    &quot;accuracy_interval_95&quot;: [
+      0.6623203733783471,
+      0.7212185594256317
+    ],
+    &quot;confusion_matrix&quot;: [
+      [
+        314,
+        145
+      ],
+      [
+        144,
+        337
+      ]
+    ],
+    &quot;class_report&quot;: {
+      &quot;0&quot;: {
+        &quot;precision&quot;: 0.6855895196506551,
+        &quot;recall&quot;: 0.6840958605664488,
+        &quot;f1-score&quot;: 0.6848418756815703,
+        &quot;support&quot;: 459.0
+      },
+      &quot;1&quot;: {
+        &quot;precision&quot;: 0.6991701244813278,
+        &quot;recall&quot;: 0.7006237006237006,
+        &quot;f1-score&quot;: 0.6998961578400831,
+        &quot;support&quot;: 481.0
+      },
+      &quot;accuracy&quot;: 0.6925531914893617,
+      &quot;macro avg&quot;: {
+        &quot;precision&quot;: 0.6923798220659914,
+        &quot;recall&quot;: 0.6923597805950747,
+        &quot;f1-score&quot;: 0.6923690167608267,
+        &quot;support&quot;: 940.0
+      },
+      &quot;weighted avg&quot;: {
+        &quot;precision&quot;: 0.6925387440374142,
+        &quot;recall&quot;: 0.6925531914893617,
+        &quot;f1-score&quot;: 0.6925451838924689,
+        &quot;support&quot;: 940.0
+      }
+    },
+    &quot;error_count&quot;: 289,
+    &quot;slices&quot;: [
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 244,
+        &quot;accuracy&quot;: 0.6516393442622951
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.6768558951965066
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 242,
+        &quot;accuracy&quot;: 0.6818181818181818
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;6b86b273&quot;,
+        &quot;rows&quot;: 247,
+        &quot;accuracy&quot;: 0.6842105263157895
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.6888888888888889
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;d4735e3a&quot;,
+        &quot;rows&quot;: 225,
+        &quot;accuracy&quot;: 0.7111111111111111
+      },
+      {
+        &quot;feature&quot;: &quot;total_text_length&quot;,
+        &quot;group&quot;: &quot;5feceb66&quot;,
+        &quot;rows&quot;: 239,
+        &quot;accuracy&quot;: 0.7196652719665272
+      },
+      {
+        &quot;feature&quot;: &quot;length_difference&quot;,
+        &quot;group&quot;: &quot;4e074085&quot;,
+        &quot;rows&quot;: 229,
+        &quot;accuracy&quot;: 0.7292576419213974
+      }
+    ],
+    &quot;train_validation_gap&quot;: 0.18384724219332715,
+    &quot;confidence_bins&quot;: [
+      {
+        &quot;range&quot;: [
+          0,
+          0.6
+        ],
+        &quot;rows&quot;: 322,
+        &quot;accuracy&quot;: 0.5683229813664596,
+        &quot;mean_confidence&quot;: 0.5486209979062824
+      },
+      {
+        &quot;range&quot;: [
+          0.6,
+          0.8
+        ],
+        &quot;rows&quot;: 495,
+        &quot;accuracy&quot;: 0.7292929292929293,
+        &quot;mean_confidence&quot;: 0.6902812913738796
+      },
+      {
+        &quot;range&quot;: [
+          0.8,
+          1
+        ],
+        &quot;rows&quot;: 123,
+        &quot;accuracy&quot;: 0.8699186991869918,
+        &quot;mean_confidence&quot;: 0.8400771076944549
+      }
+    ]
+  },
+  &quot;comparison&quot;: {
+    &quot;accuracy_gain&quot;: -0.008510638297872353,
+    &quot;fixed_errors&quot;: 7,
+    &quot;new_errors&quot;: 15,
+    &quot;prediction_disagreement&quot;: 0.023404255319148935,
+    &quot;note&quot;: &quot;Descriptive comparison on reused validation; not an independent significance test.&quot;
+  }
+}</pre></details><h2>Confirmation and selection</h2><pre>[
+  {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;cv_mean&quot;: 0.6989519335019877,
+    &quot;cv_std&quot;: 0.005368577269041624,
+    &quot;fold_scores&quot;: [
+      0.6913624864474159,
+      0.7029273581496205,
+      0.7025659559089267
+    ],
+    &quot;method&quot;: &quot;stratified_kfold&quot;,
+    &quot;training_rows_only&quot;: true,
+    &quot;candidate&quot;: {
+      &quot;family&quot;: &quot;ensemble&quot;,
+      &quot;members&quot;: [
+        {
+          &quot;family&quot;: &quot;logistic&quot;,
+          &quot;params&quot;: {
+            &quot;C&quot;: 1.0,
+            &quot;class_weight&quot;: &quot;none&quot;
+          },
+          &quot;features&quot;: {
+            &quot;min_df&quot;: 2,
+            &quot;max_features&quot;: 60000,
+            &quot;word_ngram&quot;: 2,
+            &quot;char_min&quot;: 3,
+            &quot;char_max&quot;: 5,
+            &quot;style_weight&quot;: 0.1,
+            &quot;char_weight&quot;: 1.0,
+            &quot;vectorizer&quot;: &quot;both&quot;,
+            &quot;nb_weight&quot;: false
+          },
+          &quot;id&quot;: &quot;c206297dbb29&quot;
+        },
+        {
+          &quot;family&quot;: &quot;svm&quot;,
+          &quot;params&quot;: {
+            &quot;C&quot;: 0.1,
+            &quot;class_weight&quot;: &quot;none&quot;
+          },
+          &quot;features&quot;: {
+            &quot;min_df&quot;: 2,
+            &quot;max_features&quot;: 60000,
+            &quot;word_ngram&quot;: 2,
+            &quot;char_min&quot;: 3,
+            &quot;char_max&quot;: 5,
+            &quot;style_weight&quot;: 0.1,
+            &quot;char_weight&quot;: 1.0,
+            &quot;vectorizer&quot;: &quot;both&quot;,
+            &quot;nb_weight&quot;: false
+          },
+          &quot;id&quot;: &quot;2f48f63574d3&quot;
+        }
+      ],
+      &quot;weights&quot;: [
+        1.0,
+        1.0
+      ],
+      &quot;voting&quot;: &quot;soft&quot;,
+      &quot;id&quot;: &quot;d0999b94ea20&quot;
+    },
+    &quot;seconds&quot;: 44.66799877397716,
+    &quot;worker_wall_seconds&quot;: 46.16759080067277,
+    &quot;validation_accuracy&quot;: 0.701063829787234,
+    &quot;trial&quot;: &quot;trial_05&quot;,
+    &quot;selection_score&quot;: 0.7005358557159225
+  },
+  {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;cv_mean&quot;: 0.6970244548849536,
+    &quot;cv_std&quot;: 0.005632415240361867,
+    &quot;fold_scores&quot;: [
+      0.6891940730032526,
+      0.6996747379833755,
+      0.7022045536682328
+    ],
+    &quot;method&quot;: &quot;stratified_kfold&quot;,
+    &quot;training_rows_only&quot;: true,
+    &quot;candidate&quot;: {
+      &quot;family&quot;: &quot;ensemble&quot;,
+      &quot;members&quot;: [
+        {
+          &quot;family&quot;: &quot;svm&quot;,
+          &quot;params&quot;: {
+            &quot;C&quot;: 0.1,
+            &quot;class_weight&quot;: &quot;none&quot;
+          },
+          &quot;features&quot;: {
+            &quot;min_df&quot;: 2,
+            &quot;max_features&quot;: 60000,
+            &quot;word_ngram&quot;: 2,
+            &quot;char_min&quot;: 3,
+            &quot;char_max&quot;: 5,
+            &quot;style_weight&quot;: 0.1,
+            &quot;char_weight&quot;: 1.0,
+            &quot;vectorizer&quot;: &quot;both&quot;,
+            &quot;nb_weight&quot;: false
+          },
+          &quot;id&quot;: &quot;2f48f63574d3&quot;
+        },
+        {
+          &quot;family&quot;: &quot;logistic&quot;,
+          &quot;params&quot;: {
+            &quot;C&quot;: 1.0,
+            &quot;class_weight&quot;: &quot;none&quot;
+          },
+          &quot;features&quot;: {
+            &quot;min_df&quot;: 2,
+            &quot;max_features&quot;: 60000,
+            &quot;word_ngram&quot;: 2,
+            &quot;char_min&quot;: 3,
+            &quot;char_max&quot;: 5,
+            &quot;style_weight&quot;: 0.1,
+            &quot;char_weight&quot;: 1.0,
+            &quot;vectorizer&quot;: &quot;both&quot;,
+            &quot;nb_weight&quot;: false
+          },
+          &quot;id&quot;: &quot;c206297dbb29&quot;
+        }
+      ],
+      &quot;weights&quot;: [
+        2.0,
+        1.0
+      ],
+      &quot;voting&quot;: &quot;soft&quot;,
+      &quot;id&quot;: &quot;eb26e5ca92d8&quot;
+    },
+    &quot;seconds&quot;: 41.46653813123703,
+    &quot;worker_wall_seconds&quot;: 42.77175112999976,
+    &quot;validation_accuracy&quot;: 0.701063829787234,
+    &quot;trial&quot;: &quot;trial_06&quot;,
+    &quot;selection_score&quot;: 0.7000539860616639
+  }
+]</pre><p>Full evidence: events.jsonl, checkpoint.json, source_snapshot/, trial_*/ and solution/model.joblib. Generated from stored records; no external scripts or network resources.</p></main></html>

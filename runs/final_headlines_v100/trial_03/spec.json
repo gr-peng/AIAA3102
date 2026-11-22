@@ -1,0 +1,19 @@
+{
+  "family": "svm",
+  "params": {
+    "C": 0.1,
+    "class_weight": "none"
+  },
+  "features": {
+    "min_df": 2,
+    "max_features": 60000,
+    "word_ngram": 2,
+    "char_min": 3,
+    "char_max": 5,
+    "style_weight": 0.1,
+    "char_weight": 1.0,
+    "vectorizer": "both",
+    "nb_weight": false
+  },
+  "id": "2f48f63574d3"
+}
