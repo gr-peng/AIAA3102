@@ -334,5 +334,46 @@ def main():
     p.add_argument("--threads", type=int, required=True)
     p.add_argument("--refit", action="store_true")
     p.set_defaults(func=worker)
+
+    p = sub.add_parser("solve", help="SuperAgent v2.0 autonomous code-gen, tree-search, and ensembling")
+    p.add_argument("--task-dir")
+    p.add_argument("--task")
+    p.add_argument("--output", required=True)
+    p.add_argument("--provider")
+    p.add_argument("--metric")
+    p.add_argument("--cv-folds", type=int, default=5)
+    p.add_argument("--draft-count", type=int, default=4)
+    p.add_argument("--max-trials", type=int, default=12)
+    p.add_argument("--ensemble-trials", type=int, default=2)
+    p.add_argument("--max-debug-retries", type=int, default=3)
+    p.add_argument("--trial-seconds", type=int, default=600)
+    p.add_argument("--time-budget", type=int, default=3600)
+    p.add_argument("--budget-limit", default="20")
+    p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--seed", type=int, default=3102)
+    from .v2_search import run_solve
+    p.set_defaults(func=run_solve)
+
+    p = sub.add_parser("evaluate-v2", help="One-shot evaluation of SuperAgent v2.0 packaged solution")
+    p.add_argument("--run", required=True)
+    p.add_argument("--task-dir")
+    p.add_argument("--task")
+    p.add_argument("--threads", type=int, default=4)
+    from .v2_search import evaluate_v2
+    p.set_defaults(func=evaluate_v2)
+
+    p = sub.add_parser("predict-v2", help="Standalone prediction with SuperAgent v2.0 packaged solution")
+    p.add_argument("--run", required=True)
+    p.add_argument("--data-dir", required=True)
+    p.add_argument("--output-dir", required=True)
+    p.add_argument("--threads", type=int, default=4)
+    from .v2_search import predict_v2
+    p.set_defaults(func=predict_v2)
+
+    p = sub.add_parser("audit-v2", help="Audit hashes and official RMB costs for a SuperAgent v2.0 run")
+    p.add_argument("--run", required=True)
+    from .v2_report import audit_v2_command
+    p.set_defaults(func=audit_v2_command)
+
     args = parser.parse_args()
     args.func(args)
