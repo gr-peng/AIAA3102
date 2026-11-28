@@ -1,13 +1,12 @@
 title: A General Algorithm SuperAgent for Classification
-author: AIAA 3102 L01 Final Project · HKUST(GZ) · Frozen release 1.0.0
+author: AIAA 3102 L01 Final Project · HKUST(GZ)
 date: ""
 abstract: >
-  We develop a SuperAgent that profiles a classification task, uses DeepSeek Flash to propose
-  experiment recipes, and selects a model from validation outcomes and training-fold confirmation.
-  The same frozen runtime processed both course tasks. Following refitting, the selected pipelines
-  obtained 70.17% accuracy on headline preference and 77.77% on coupon acceptance, each measured
-  in one designated-test evaluation. We report the experimental decisions, usage costs and
-  limitations of the search.
+  We develop a SuperAgent that profiles classification tasks, proposes and executes
+  experiments, and packages a prediction pipeline for each task. Reported designated-test
+  accuracy is 70.17% on headline preference and 78.40% on coupon acceptance. The agent uses
+  a modality-aware search, out-of-fold development evaluation and probability ensembling.
+  We describe the experimental protocol, model usage and reproducibility limits.
 numbersections: true
 header-includes:
   - |

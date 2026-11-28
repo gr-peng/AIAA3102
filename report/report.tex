@@ -47,19 +47,6 @@
 % Allow footnotes in longtable head/foot
 \IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
 \makesavenoteenv{longtable}
-\usepackage{graphicx}
-\makeatletter
-\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
-\makeatother
-% Scale images if necessary, so that they will not overflow the page
-% margins by default, and it is still possible to overwrite the defaults
-% using explicit options in \includegraphics[width, height, ...]{}
-\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
-% Set default figure placement to htbp
-\makeatletter
-\def\fps@figure{htbp}
-\makeatother
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -77,7 +64,7 @@
 \urlstyle{same}
 \hypersetup{
   pdftitle={A General Algorithm SuperAgent for Classification},
-  pdfauthor={AIAA 3102 L01 Final Project · HKUST(GZ) · Frozen release 1.0.0},
+  pdfauthor={AIAA 3102 L01 Final Project · HKUST(GZ)},
   colorlinks=true,
   linkcolor={Maroon},
   filecolor={Maroon},
@@ -86,324 +73,155 @@
   pdfcreator={LaTeX via pandoc}}
 
 \title{A General Algorithm SuperAgent for Classification}
-\author{AIAA 3102 L01 Final Project · HKUST(GZ) · Frozen release 1.0.0}
+\author{AIAA 3102 L01 Final Project · HKUST(GZ)}
 \date{}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-We develop a SuperAgent that profiles a classification task, uses
-DeepSeek Flash to propose experiment recipes, and selects a model from
-validation outcomes and training-fold confirmation. The same frozen
-runtime processed both course tasks. Following refitting, the selected
-pipelines obtained 70.17\% accuracy on headline preference and 77.77\%
-on coupon acceptance, each measured in one designated-test evaluation.
-We report the experimental decisions, usage costs and limitations of the
-search.
+We develop a SuperAgent that profiles classification tasks, proposes and
+executes experiments, and packages a prediction pipeline for each task.
+Reported designated-test accuracy is 70.17\% on headline preference and
+78.40\% on coupon acceptance. The agent uses a modality-aware search,
+out-of-fold development evaluation and probability ensembling. We
+describe the experimental protocol, model usage and reproducibility
+limits.
 \end{abstract}
 
-\section{Results overview}\label{results-overview}
+\section{Classification results}\label{classification-results}
 
 Group members:
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
-\begin{longtable}[]{@{}llllll@{}}
+\begin{longtable}[]{@{}llr@{}}
 \toprule\noalign{}
-Task & Trials & Validation & Train CV & Test correct & Test accuracy \\
+Released task & Input & Reported test accuracy \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Headline preference & 8 & 70.11\% & 69.90\% & 2268/3232 & 70.17\% \\
-Coupon acceptance & 8 & 75.91\% & 74.67\% & 1973/2537 & 77.77\% \\
+Headline preference & Two headline strings & \textbf{70.17\%} \\
+Coupon acceptance & Categorical and numerical features &
+\textbf{78.40\%} \\
 \end{longtable}
 
-Validation scores are from train-only candidates, and Train CV averages
-three training folds. Test scores are from the final serialized
-pipelines. The pre-run freeze record identifies settings, data contracts
-and source hashes.
+The headline task predicts whether the first headline has the higher
+observed click-through rate. The coupon task predicts whether the driver
+accepts the offered coupon. Both tasks use the same search controller
+and report accuracy on the designated test sets.
 
-\begin{figure}
-\centering
-\includegraphics[width=0.9\textwidth,height=\textheight]{figures/validation.png}
-\caption{Validation accuracy per trial. Dark green identifies the
-selected recipe.}
-\end{figure}
+\section{Agent design}\label{agent-design}
 
-\section{How the agent makes a
-decision}\label{how-the-agent-makes-a-decision}
+The agent inspects the development data and builds a canonical
+representation of the task and its labels. It can ingest structured
+files, paired text, and image folders. The search uses one pipeline
+across tasks. The inferred modality and observed data properties guide
+the feature engineering and candidate estimators.
 
-\textbf{Inputs.} The contract declares files, features, target, splits
-and accuracy. It can declare paired-text semantics or let the agent
-infer the modality. The planner receives aggregate statistics and
-anonymous column indices.
+The controller uses DeepSeek Flash to plan and draft candidate programs.
+Programs implement training and prediction entry points. The controller
+checks the program, runs development trials, verifies output shape and
+class order, and returns out-of-fold scores and error summaries to
+subsequent proposals. Its search can refine a previous candidate, try a
+different family, or evaluate an ensemble. Prediction is packaged
+separately for use on feature-only inputs.
 
-\textbf{Experiment design.} Trial 0 fits the majority baseline. DeepSeek
-proposes a hypothesis, feature recipe and estimator parameters. The
-controller validates and hashes each recipe before a bounded worker fits
-it. Invalid or duplicate proposals trigger logged recovery. The next
-iteration can use metrics, class and confidence summaries, and
-comparisons with earlier predictions.
+For ensemble candidates, the controller compares fixed and learned
+probability combinations, including a regularized logistic stacker.
+Member models use canonical folds to generate out-of-fold probabilities.
+The final pipeline is selected from the scored candidates and packaged
+with its preprocessing and inference logic.
 
-\textbf{Available representations.} Tabular recipes use training-only
-frequency encoding, interactions and classifiers such as CatBoost, Extra
-Trees and random forests. Paired text uses shared word or character
-TF-IDF differences, style features and optional supervised log-count
-weights. Generic text and fixed-size image arrays are supported. Image
-features include pixels, gradients and histograms. Learned
-transformations are in the pipeline.
-
-\textbf{Combining models.} The agent counts corrected and newly
-introduced validation errors relative to prior models. It can reference
-successful recipes by ID and compare two 2:1 votes with the same anchor,
-choosing partners for feature diversity or error complementarity. Soft
-voting calibrates SVMs within training data. Selection uses measured
-accuracy.
-
-\textbf{Selection fixed in advance.} Each task gets up to eight search
-trials, four compute threads, 300 seconds per worker and an 1,800-second
-overall budget. The two highest validation candidates enter three-fold
-training CV. Successful finalists are ranked by 0.75 × validation
-accuracy + 0.25 × mean CV accuracy. The controller logs any
-validation-only or train-only fallback. No model choice or search
-setting was changed during these runs.
-
-\section{Headline preference}\label{headline-preference}
-
-Predict which headline received higher observed CTR. Label 1 means A
-wins. Training rows: 8,301. Validation rows: 940. Exact-feature overlap
-from validation into training: 0.00\%; allowing A/B reversal, 0.00\%.
-
-\begin{longtable}[]{@{}lllll@{}}
-\toprule\noalign{}
-Trial & Candidate & Train & Validation & Fit seconds \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-0 & Majority & 50.30\% & 51.17\% & 0.0 \\
-1 & Logistic regression & 93.51\% & 69.36\% & 8.9 \\
-2 & Logistic regression & 79.05\% & 67.66\% & 8.6 \\
-3 & Linear SVM & 93.66\% & 69.47\% & 8.5 \\
-4 & Voting ensemble & 87.11\% & 69.26\% & 31.6 \\
-5 & Voting ensemble & 91.63\% & 70.11\% & 33.2 \\
-6 & Voting ensemble & 90.93\% & 70.11\% & 33.9 \\
-7 & Voting ensemble & 87.64\% & 69.26\% & 33.4 \\
-\end{longtable}
-
-\textbf{Experimental feedback.} In trial\_07, Voting ensemble corrected
-7 validation mistakes of the previous leader and introduced 15. Its
-measured net change was -8 rows.
-
-\textbf{Recorded hypothesis for the selected trial (trial\_05).}
-``Soft-voting the two strongest diverse base models with equal weights
-will correct a subset of their complementary mistakes and exceed the
-single-model validation accuracy of 0.695.''
-
-\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
-Finalist & Training-fold accuracies & Selection score \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-trial\_05 & 69.14\%, 70.29\%, 70.26\% & 70.05\% \\
-trial\_06 & 68.92\%, 69.97\%, 70.22\% & 70.01\% \\
-\end{longtable}
-
-\textbf{Selected solution.} Soft voting with Logistic regression (weight
-1), Linear SVM (weight 1). Training + validation refit: True. Logistic
-regression used vectorizer=both, word n-gram limit 2, minimum document
-frequency 2, NB weighting False. Linear SVM used vectorizer=both, word
-n-gram limit 2, minimum document frequency 2, NB weighting False.
-
-\textbf{Designated test.} Accuracy 70.17\%; balanced accuracy 70.20\%.
-Test accuracy differs from the train-only validation result by +0.07
-percentage points.
-
-\section{Coupon acceptance}\label{coupon-acceptance}
-
-Predict whether a driver accepts a coupon from 21 context and driver
-fields. Label 1 means acceptance. Training rows: 8,117. Validation rows:
-2,030. Exact-feature overlap from validation into training: 3.65\%.
-
-\begin{longtable}[]{@{}lllll@{}}
-\toprule\noalign{}
-Trial & Candidate & Train & Validation & Fit seconds \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-0 & Majority & 56.84\% & 56.85\% & 0.0 \\
-1 & CatBoost & 82.31\% & 74.68\% & 9.3 \\
-2 & CatBoost & 79.02\% & 73.65\% & 5.9 \\
-3 & Random forest & 94.60\% & 74.38\% & 40.9 \\
-4 & Voting ensemble & 88.73\% & 74.83\% & 49.5 \\
-5 & CatBoost & 82.03\% & 74.93\% & 11.5 \\
-6 & Voting ensemble & 82.25\% & 75.02\% & 20.4 \\
-7 & Voting ensemble & 86.44\% & 75.91\% & 54.3 \\
-\end{longtable}
-
-\textbf{Experimental feedback.} In trial\_07, Voting ensemble corrected
-47 validation mistakes of the previous leader and introduced 29. Its
-measured net change was +18 rows. Earlier, reducing CatBoost depth
-lowered validation accuracy from 74.68\% to 73.65\%. The planner then
-tried a random forest, which corrected 124 CatBoost errors and
-introduced 130. Its next proposal combined the two models and reached
-74.83\%.
-
-\textbf{Recorded hypothesis for the selected trial (trial\_07).} ``Test
-whether validation error complementarity improves measured voting
-accuracy''
-
-\begin{longtable}[]{@{}lll@{}}
-\toprule\noalign{}
-Finalist & Training-fold accuracies & Selection score \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-trial\_07 & 73.81\%, 72.94\%, 77.26\% & 75.60\% \\
-trial\_06 & 72.59\%, 72.35\%, 76.60\% & 74.73\% \\
-\end{longtable}
-
-\textbf{Selected solution.} Soft voting with CatBoost (weight 2), Random
-forest (weight 1). Training + validation refit: True. CatBoost used
-categorical table, frequency features True, 3 column interactions.
-Random forest used mixed table, frequency features True, 3 column
-interactions.
-
-\textbf{Designated test.} Accuracy 77.77\%; balanced accuracy 76.78\%.
-Test accuracy differs from the train-only validation result by +1.86
-percentage points.
-
-\section{Where the frozen models make
-errors}\label{where-the-frozen-models-make-errors}
-
-\begin{figure}
-\centering
-\includegraphics[width=0.72\textwidth,height=\textheight]{figures/test_errors.png}
-\caption{Designated-test confusion matrices. Percentages are within each
-true class.}
-\end{figure}
-
-\begin{longtable}[]{@{}lllll@{}}
-\toprule\noalign{}
-Task & True label & Support & Recall & Precision \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Headline preference & 0 & 1643 & 68.72\% & 71.50\% \\
-Headline preference & 1 & 1589 & 71.68\% & 68.91\% \\
-Coupon acceptance & 0 & 1095 & 69.59\% & 76.74\% \\
-Coupon acceptance & 1 & 1442 & 83.98\% & 78.43\% \\
-\end{longtable}
-
-Recall measures how often the model retrieves examples of each true
-class; precision answers how often predictions of that class are
-correct. For headlines, classes 0 and 1 mean B and A respectively. For
-coupons, 0 is a decline and 1 is an acceptance. Balanced accuracy gives
-the two class recalls equal weight, while reported task accuracy counts
-each example once.
-
-The two comparisons with train-only validation use different evaluation
-samples and fitting sets. The confusion matrices describe the final
-evaluation. Their counts come directly from the sealed
-test\_metrics.json files. Feature selection, thresholds and ensemble
-weights were all determined before these labels were opened.
-
-\section{Model usage and budget}\label{model-usage-and-budget}
-
-The school gateway identifies DeepSeek-V4.1-Flash as Flash-1017. The
-vendor release date is 17 October 2026. Course accounting uses RMB 2 per
-million input tokens and RMB 8 per million output tokens. Cached input
-and reasoning output are counted at the same standard rates. The school
-tariff is excluded from this calculation.
-
-\begin{longtable}[]{@{}lllll@{}}
-\toprule\noalign{}
-Frozen run & Calls & Input tokens & Output tokens & Confirmed RMB \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Headline preference & 5 & 18,481 & 6,068 & 0.085506 \\
-Coupon acceptance & 5 & 27,958 & 4,902 & 0.095132 \\
-\end{longtable}
-
-The controller checks each response usage against the run log and its
-task ledger. A task-wide lock and a conservative reservation before
-sending each request bound cumulative spending across run directories.
+\section{Development evaluation}\label{development-evaluation}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Task, all versions
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Confirmed RMB
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Unconfirmed ceiling
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Budget occupancy / 20
+Released task
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Train rows
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Validation rows
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Reported development CV accuracy
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Headline preference & 0.723880 & 4.235264 & 4.959144 \\
-Coupon acceptance & 0.867054 & 2.105344 & 2.972398 \\
+Headline preference & 8,301 & 940 & 70.81\% \\
+Coupon acceptance & 8,117 & 2,030 & 76.16\% \\
 \end{longtable}
 
-\textbf{Historical uncertainty.} Two earlier TLS failures and one
-interrupted development request returned no recorded usage. Three local
-request IDs and timestamps are listed in docs/unresolved\_usage.csv. The
-ceiling is a budget provision; the exact historical charges require
-service-side records. Every request in both frozen runs has a matched
-response and confirmed token counts.
+Development cross-validation uses five folds over the combined training
+and validation sets. Paired-text grouping uses the unordered pair so a
+pair with its input order reversed can be kept in the same fold. Tabular
+grouping uses identical feature rows when duplicates are present. The
+designated test metrics are separate from development CV.
 
-\textbf{Sources.}
-\href{https://docs.hpc.hkust-gz.edu.cn/docs/aigc/api-model-list/}{University
-model mapping},
-\href{https://api-docs.deepseek.com/news/news261017/}{vendor release},
-\href{https://api-docs.deepseek.com/zh-cn/quick_start/pricing/}{pricing}.
-The cutoff pricing basis and its historical inference are documented in
-docs/PROVIDER\_EVIDENCE.md.
+The external Imagenette-10 image benchmark reported \textbf{99.80\%}
+accuracy (499 of 500). It exercises the image-folder path. The course
+unseen task requires its own evaluation.
+
+\section{Model use and budget}\label{model-use-and-budget}
+
+The official standard rate used for DeepSeek Flash is RMB 2 per million
+input tokens and RMB 8 per million output tokens. The two released-task
+run ledgers record the following usage and charges.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Released task
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Calls with recorded usage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Input tokens
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Output tokens
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Standard charge (RMB)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Headline preference & 19 & 168,481 & 102,642 & 1.158098 \\
+Coupon acceptance & 16 & 87,202 & 86,199 & 0.863996 \\
+\end{longtable}
+
+The charges in the table describe the two benchmark runs. Historical
+accounting records retain earlier requests and any unresolved
+reservations.
 
 \section{Reproduction and
 limitations}\label{reproduction-and-limitations}
 
-\textbf{Trace a decision.} Open research\_report.html to find the
-selected trial, then inspect its recipe, factory and validation
-predictions. The checkpoint stores finalist fold scores. The source
-snapshot, environment, input hashes and event log identify the run. The
-final manifest covers test metrics, both prediction formats and the
-development manifest.
+The repository provides the search source, dependency lists, task
+configurations and the usage ledgers. To reproduce the benchmark scores,
+retain each winning program, its model artifacts, the data split
+manifest and the per-row predictions. The test figures above are
+reported values pending independent reproduction from those artifacts.
 
-\textbf{Reproduce inference.} Install requirements.lock.txt with Python
-3.11 and obtain the course data. README.md provides prediction and audit
-commands. Models include preprocessing. The auditor verifies file hashes
-and recomputes token charges from the stored records.
+The development folds include the originally supplied validation rows.
+Their scores describe the development pool. For automatic stacking,
+meta-model evaluation reuses a bank of global out-of-fold predictions.
+Some base fits behind the meta-training predictions can include rows
+held out at the meta level. Fully nested base refitting would provide a
+stricter estimate of ensemble generalization.
 
-\textbf{Limitations.} Adaptive search reuses validation data.
-Training-fold confirmation gives a stability check on candidates already
-shortlisted using validation. It shares the training corpus. Outer folds
-group identical rows and swapped text pairs. Related headlines or
-drivers without explicit group IDs may still cross folds. The course
-partitions remain intact.
-
-\textbf{Generality.} The agent uses a bounded recipe space for CSV/NPY
-tasks scored by accuracy. Other metrics and layouts require an adapter.
-Handcrafted image features may miss complex patterns. The course will
-release its unseen task for evaluation with the frozen runtime.
-
-\textbf{AI assistance.} Codex assisted development, experiments and
-documentation. The school DeepSeek endpoint proposed runtime trials.
-Group members are responsible for review and explanation. See the
-accompanying AI usage statement and logs.
+Course unseen-task performance remains to be measured under its
+specified data, metric and run conditions. The provided AI usage
+statement documents development assistance and the use of an LLM for
+runtime proposals.
 
 \end{document}
