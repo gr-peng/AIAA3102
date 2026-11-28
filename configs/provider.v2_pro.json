@@ -1,0 +1,25 @@
+{
+  "family": "DeepSeek",
+  "base_url": "https://aigc-api.hkust-gz.edu.cn/api/v2",
+  "model": "DeepSeek-V4-Pro",
+  "resolved_model": "DeepSeek-V4-Pro",
+  "allowed_response_models": [
+    "DeepSeek-V4-Pro",
+    "DeepSeek-V4-Pro-0813",
+    "deepseek-v4-pro",
+    "deepseek-v4-pro-0813",
+    "DSP"
+  ],
+  "api_key_env": "SUPERAGENT_API_KEY",
+  "release_date": "2026-08-13",
+  "release_source": "https://api-docs.deepseek.com/updates/",
+  "pricing_as_of": "2026-10-21",
+  "pricing_source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "input_rmb_per_million": 9,
+  "output_rmb_per_million": 27,
+  "context_limit_tokens": 65536,
+  "max_output_tokens": 16384,
+  "stream": true,
+  "verified": true,
+  "notes": "SuperAgent v2.0 planning & code-generation profile using DeepSeek-V4-Pro (GA 2026-08-13). Official peak uncached RMB rates (9 input / 27 output per 1M tokens) used for course accounting."
+}
